@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.CodeDom.Compiler
 Imports System.ComponentModel
 Imports System.Diagnostics
@@ -43,4 +43,3 @@ Namespace setg.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
-

@@ -43,4 +43,3 @@ Namespace zmserv.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
-

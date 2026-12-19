@@ -43,4 +43,3 @@ Namespace uninstall.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
-

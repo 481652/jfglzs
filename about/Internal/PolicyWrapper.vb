@@ -40,4 +40,3 @@ Namespace about.Internal
 		End Sub
 	End Class
 End Namespace
-

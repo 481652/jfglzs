@@ -40,4 +40,3 @@ Namespace uninstall.Internal
 		End Sub
 	End Class
 End Namespace
-

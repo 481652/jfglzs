@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.CodeDom.Compiler
 Imports System.Collections
 Imports System.ComponentModel
@@ -84,7 +84,7 @@ Namespace setg.Internal
 		Private interceptorCollection As CandidateCollection.AlgoCollection(Of CandidateCollection.ExpressionCollection) = New CandidateCollection.AlgoCollection(Of CandidateCollection.ExpressionCollection)()
 
 	
-		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "WindowsApplication1.Internal.ProxyForms")>
+		<MyGroupCollection("System.Windows.Forms.Form", "ReadContext", "CallContext", "My.MyProject.Forms")>
 		<EditorBrowsable(EditorBrowsableState.Never)>
 		Friend NotInheritable Class ExceptionCollection
 		
@@ -219,26 +219,6 @@ Namespace setg.Internal
 		
 			<EditorBrowsable(EditorBrowsableState.Never)>
 			Public paramCollection As load
-
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Shared Function Create__Instance__(Of T As Class)(ByRef instance As T) As T
-				If instance Is Nothing Then
-					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
-						instance = CType(Global.System.Activator.CreateInstance(GetType(T)), T)
-					End If
-				End If
-				Return instance
-			End Function
-
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Shared Sub Dispose__Instance__(Of T As Class)(ByRef instance As T)
-				If instance IsNot Nothing Then
-					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
-						CType(instance, Global.System.IDisposable).Dispose()
-					End If
-				End If
-				instance = Nothing
-			End Sub
 		End Class
 
 	
@@ -324,5 +304,3 @@ Namespace setg.Internal
 		End Class
 	End Module
 End Namespace
-
-

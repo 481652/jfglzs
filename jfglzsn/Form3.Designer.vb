@@ -20,4 +20,3 @@
 		Private m_DefinitionStatus As Global.System.ComponentModel.IContainer
 	End Class
 End Namespace
-

@@ -282,6 +282,7 @@ Namespace WindowsApplication1
 				num4 = num2
 			Catch ex As Exception
 			End Try
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -309,6 +310,7 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 			End If
 			Return
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -320,6 +322,7 @@ Namespace WindowsApplication1
 				num3 = num4
 			Catch ex As Exception
 			End Try
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -377,6 +380,7 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 			End If
 			Return
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -397,6 +401,7 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 			End If
 			Return
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -414,6 +419,7 @@ Namespace WindowsApplication1
 			Catch ex As Exception
 			End Try
 
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -485,4 +491,3 @@ Namespace WindowsApplication1
 		End Structure
 	End Class
 End Namespace
-

@@ -16,7 +16,7 @@ Namespace WindowsApplication1.Internal
 
 	<GeneratedCode("MyTemplate", "11.0.0.0")>
 	<HideModuleName()>
-	Public Module TokenStatus
+	Friend Module TokenStatus
 	
 		' (get) Token: 0x06000006 RID: 6 RVA: 0x0000223E File Offset: 0x0000043E
 		<HelpKeyword("My.Computer")>
@@ -83,7 +83,7 @@ Namespace WindowsApplication1.Internal
 		Private _SpecificationStatus As TokenStatus.RequestToken(Of TokenStatus.ListToken) = New TokenStatus.RequestToken(Of TokenStatus.ListToken)()
 
 	
-		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "WindowsApplication1.Internal.ProxyForms")>
+		<MyGroupCollection("System.Windows.Forms.Form", "StartStatus", "InvokeStatus", "My.MyProject.Forms")>
 		<EditorBrowsable(EditorBrowsableState.Never)>
 		Friend NotInheritable Class AttributeToken
 		
@@ -134,29 +134,8 @@ Namespace WindowsApplication1.Internal
 		
 			<EditorBrowsable(EditorBrowsableState.Never)>
 			Public Overrides Function GetHashCode() As Integer
+				Return MyBase.GetHashCode()
 			End Function
-
-
-<EditorBrowsable(EditorBrowsableState.Never)>
-Public Shared Function Create__Instance__(Of T As Class)(ByRef instance As T) As T
-If instance Is Nothing Then
-If GetType(T).IsSubclassOf(GetType(Component)) OrElse GetType(T).Equals(GetType(Component)) Then
-instance = CType(Activator.CreateInstance(GetType(T)), T)
-End If
-End If
-Return instance
-End Function
-
-<EditorBrowsable(EditorBrowsableState.Never)>
-Public Shared Sub Dispose__Instance__(Of T As Class)(ByRef instance As T)
-If instance IsNot Nothing Then
-If GetType(T).IsSubclassOf(GetType(Component)) OrElse GetType(T).Equals(GetType(Component)) Then
-CType(instance, IDisposable).Dispose()
-End If
-End If
-instance = Nothing
-End Sub
-
 
 		
 			<EditorBrowsable(EditorBrowsableState.Never)>
@@ -346,8 +325,3 @@ End Sub
 		End Class
 	End Module
 End Namespace
-
-
-
-
-

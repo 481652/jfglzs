@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.CodeDom.Compiler
 Imports System.Collections
 Imports System.ComponentModel
@@ -84,56 +84,119 @@ Namespace uninstall.Internal
 		Private m_Factory As Template.ThreadWrapper(Of Template.AdapterWrapper) = New Template.ThreadWrapper(Of Template.AdapterWrapper)()
 
 	
-		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "uninstall.Internal.ProxyForms")>
+		<MyGroupCollection("System.Windows.Forms.Form", "OrderConsumer", "ChangeConsumer", "My.MyProject.Forms")>
+		<EditorBrowsable(EditorBrowsableState.Never)>
 		Friend NotInheritable Class ItemWrapper
-
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Shared Function Create__Instance__(Of T As Class)(ByRef instance As T) As T
-				If instance Is Nothing Then
-					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
-						instance = CType(Global.System.Activator.CreateInstance(GetType(T)), T)
+		
+			<DebuggerHidden()>
+			Private Shared Function OrderConsumer(Of T As{Form, New})(Instance As T) As T
+				Dim result As T
+				If Instance IsNot Nothing AndAlso Not Instance.IsDisposed Then
+					result = Instance
+				Else
+					If Template.ItemWrapper.m_AdvisorWrapper IsNot Nothing Then
+						If Template.ItemWrapper.m_AdvisorWrapper.ContainsKey(GetType(T)) Then
+							Throw New InvalidOperationException(Utils.GetResourceString("WinForms_RecursiveFormCreate", New String(-1) {}))
+						End If
+					Else
+						Template.ItemWrapper.m_AdvisorWrapper = New Hashtable()
 					End If
+					Template.ItemWrapper.m_AdvisorWrapper.Add(GetType(T), Nothing)
+					Try
+						result = Activator.CreateInstance(Of T)()
+					Catch ex As TargetInvocationException When ex.InnerException IsNot Nothing
+						Throw New InvalidOperationException(Utils.GetResourceString("WinForms_SeeInnerException", New String() { ex.InnerException.Message }), ex.InnerException)
+					Finally
+						Template.ItemWrapper.m_AdvisorWrapper.Remove(GetType(T))
+					End Try
 				End If
-				Return instance
+				Return result
 			End Function
 
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Shared Sub Dispose__Instance__(Of T As Class)(ByRef instance As T)
-				If instance IsNot Nothing Then
-					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
-						CType(instance, Global.System.IDisposable).Dispose()
-					End If
-				End If
-					instance = Nothing
+		
+			<DebuggerHidden()>
+			Private Sub ChangeConsumer(Of T As Form)(ByRef gparam_0 As T)
+				gparam_0.Dispose()
+				gparam_0 = Nothing
 			End Sub
 
+		
 			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Shared Property Form1Ref As Form1
+			<DebuggerHidden()>
+			Public Sub New()
+			End Sub
+
+		
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Overrides Function Equals(obj As Object) As Boolean
+				Return MyBase.Equals(RuntimeHelpers.GetObjectValue(obj))
+			End Function
+
+		
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Overrides Function GetHashCode() As Integer
+				Return MyBase.GetHashCode()
+			End Function
+
+		
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Friend Function ViewConsumer() As Type
+				Return GetType(Template.ItemWrapper)
+			End Function
+
+		
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Overrides Function ToString() As String
+				Return MyBase.ToString()
+			End Function
+
+		
+			' (get) Token: 0x06000012 RID: 18 RVA: 0x000022C2 File Offset: 0x000004C2
+			' (set) Token: 0x06000014 RID: 20 RVA: 0x000022F4 File Offset: 0x000004F4
+			Public Property Form1Ref As Form1
 				Get
-					Return Create__Instance__(m_Form1Ref)
+					Me._RequestWrapper = Template.ItemWrapper.OrderConsumer(Of Form1)(Me._RequestWrapper)
+					Return Me._RequestWrapper
 				End Get
 				Set(value As Form1)
-					m_Form1Ref = value
+					If value IsNot Me._RequestWrapper Then
+						If value IsNot Nothing Then
+							Throw New ArgumentException("Property can only be set to Nothing")
+						End If
+						Me.ChangeConsumer(Of Form1)(Me._RequestWrapper)
+					End If
 				End Set
 			End Property
 
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Shared Property Form2Ref As Form2
+		
+			' (get) Token: 0x06000013 RID: 19 RVA: 0x000022DB File Offset: 0x000004DB
+			' (set) Token: 0x06000015 RID: 21 RVA: 0x00002319 File Offset: 0x00000519
+			Public Property Form2Ref As Form2
 				Get
-					Return Create__Instance__(m_Form2Ref)
+					Me.serializerWrapper = Template.ItemWrapper.OrderConsumer(Of Form2)(Me.serializerWrapper)
+					Return Me.serializerWrapper
 				End Get
 				Set(value As Form2)
-					m_Form2Ref = value
+					If value IsNot Me.serializerWrapper Then
+						If value IsNot Nothing Then
+							Throw New ArgumentException("Property can only be set to Nothing")
+						End If
+						Me.ChangeConsumer(Of Form2)(Me.serializerWrapper)
+					End If
 				End Set
 			End Property
 
-			<CompilerGenerated()>
+		
 			<ThreadStatic()>
-			Private Shared m_Form1Ref As Form1
+			Private Shared m_AdvisorWrapper As Hashtable
 
-			<CompilerGenerated()>
-			<ThreadStatic()>
-			Private Shared m_Form2Ref As Form2
+		
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public _RequestWrapper As Form1
+
+		
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public serializerWrapper As Form2
 		End Class
 
 	
@@ -219,6 +282,3 @@ Namespace uninstall.Internal
 		End Class
 	End Module
 End Namespace
-
-
-

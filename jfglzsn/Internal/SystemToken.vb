@@ -52,10 +52,10 @@ Namespace WindowsApplication1.Internal
 									flag2 = True
 								End Try
 								If flag2 Then
-									Dim localPath As String = System.IO.Path.Combine(System.IO.Path.GetTempPath(), text3)
-									Dim text4 As String = System.IO.Path.Combine(localPath, text2 + ".dll")
+									Dim path As String = Global.System.IO.Path.Combine(Global.System.IO.Path.GetTempPath(), text3)
+									Dim text4 As String = Global.System.IO.Path.Combine(path, text2 + ".dll")
 									If Not File.Exists(text4) Then
-										Directory.CreateDirectory(System.IO.Path.GetDirectoryName(text4))
+										Directory.CreateDirectory(Global.System.IO.Path.GetDirectoryName(text4))
 										Dim fileStream As FileStream = New FileStream(text4, FileMode.Create, FileAccess.Write)
 										fileStream.Write(array, 0, array.Length)
 										fileStream.Close()
@@ -101,5 +101,3 @@ Namespace WindowsApplication1.Internal
 		Private Shared _CandidateToken As Boolean = False
 	End Class
 End Namespace
-
-

@@ -81,6 +81,7 @@ Namespace WindowsApplication1
 		Private Declare Function BlockInput Lib "user32" (fBlockIt As Boolean) As Boolean
 
 		Private Sub CompareState(sender As Object, e As EventArgs)
+			Dim left2 As Object = Nothing
 			Try
 				ProjectData.ClearProjectError()
 				Me._CustomerStatus += 1L
@@ -95,8 +96,8 @@ Namespace WindowsApplication1
 				End If
 				If Me._CustomerStatus = 10L Then
 					Me.Timer_wangluo.Enabled = True
-				Dim leftCheck As Object = Me.CheckProcessStatus(Me.m_ResolverStatus)
-				If Operators.ConditionalCompareObjectEqual(leftCheck, Form1.ProcessStatus.NotFound, False) Then
+					left2 = Me.CheckProcessStatus(Me.m_ResolverStatus)
+					If Operators.ConditionalCompareObjectEqual(left2, Form1.ProcessStatus.NotFound, False) Then
 						If Not File.Exists(Me.m_ImporterStatus) Then
 							Me.m_PredicateStatus = Me.m_ImporterStatus + "2"
 							File.Copy(Me.m_PredicateStatus, Me.m_ImporterStatus)
@@ -735,6 +736,7 @@ Namespace WindowsApplication1
 				num12 = num2
 			Catch ex As Exception
 			End Try
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -773,6 +775,7 @@ Namespace WindowsApplication1
 			End If
 			Return result
 
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Function
 
 	
@@ -977,6 +980,7 @@ Namespace WindowsApplication1
 				num20 = num2
 			Catch ex As Exception
 			End Try
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -986,7 +990,7 @@ Namespace WindowsApplication1
 				result = False
 			Else
 				Try
-					If New Ping().Send(string_0, int_0) Is Nothing Then
+					If New Ping().Send(string_0, int_0).Status = Nothing Then
 						result = True
 					Else
 						result = False
@@ -1712,6 +1716,3 @@ Namespace WindowsApplication1
 		End Enum
 	End Class
 End Namespace
-
-
-

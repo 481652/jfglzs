@@ -44,7 +44,7 @@ Public Partial Class Form1
 			Dim left2 As String = Conversions.ToString(przs.Internal.Message.PrepareAttribute(Registry.CurrentUser, "Software\jfglzs", "bianhao", ""))
 			If Operators.CompareString(left2, "on", False) <> 0 Then
 			End If
-			Value.SetupAttribute.bianhao.Show()
+			Value.SetupAttribute.bianhaoRef.Show()
 			Me.Timer_main.Enabled = False
 		Catch ex As Exception
 		End Try
@@ -54,6 +54,7 @@ Public Partial Class Form1
 		End If
 		Return
 
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub CalculateAttribute(sender As Object, e As EventArgs)
@@ -92,6 +93,7 @@ Public Partial Class Form1
 			ProjectData.ClearProjectError()
 		End If
 		Return
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub CallAttribute(sender As Object, e As EventArgs)
@@ -128,6 +130,7 @@ Public Partial Class Form1
 			ProjectData.ClearProjectError()
 		End If
 		Return
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub PushAttribute(sender As Object, e As EventArgs)
@@ -261,6 +264,7 @@ Public Partial Class Form1
 		End If
 		Return
 
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub ViewAttribute(sender As Object, e As RenamedEventArgs)
@@ -296,6 +300,7 @@ Public Partial Class Form1
 		End If
 		Return
 
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub IncludeAttribute(sender As Object, e As FileSystemEventArgs)
@@ -548,6 +553,7 @@ Public Partial Class Form1
 			ProjectData.ClearProjectError()
 		End If
 		Return
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub CalcAttribute(sender As Object, e As EventArgs)
@@ -858,5 +864,3 @@ Public Partial Class Form1
 	<AccessedThroughProperty("Timer_youxi")>
 	Private container As Timer
 End Class
-
-

@@ -306,6 +306,7 @@ Public Partial Class Form2
 			ProjectData.ClearProjectError()
 		End If
 		Return
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	<MethodImpl(MethodImplOptions.NoOptimization)>
@@ -372,6 +373,7 @@ Public Partial Class Form2
 		End If
 		Return
 
+		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Public Function pc_num() As Integer

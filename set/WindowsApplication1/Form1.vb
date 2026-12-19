@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.Collections.Generic
 Imports System.ComponentModel
 Imports System.Diagnostics
@@ -147,7 +147,7 @@ Namespace WindowsApplication1
 				Me.OpenFileDialog1.ShowDialog()
 				Dim fileName As String = Me.OpenFileDialog1.FileName
 				Dim fileName2 As String = Path.GetFileName(fileName)
-				Path.GetDirectoryName(fileName)
+				Global.System.IO.Path.GetDirectoryName(fileName)
 				Path.GetExtension(fileName)
 				If Not Me.FlushContext(Strings.Replace(fileName2, ".exe", "", 1, -1, CompareMethod.Binary)) Then
 				End If
@@ -195,6 +195,7 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 			End If
 			Return
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -458,7 +459,7 @@ Namespace WindowsApplication1
 					process.Kill()
 				Next
 				Process.Start("explorer.exe")
-				CandidateCollection.PrepareContext.Form3.Show()
+				CandidateCollection.PrepareContext.Form3Ref.Show()
 				Dim num4 As Integer = num5 + 1
 				num5 = num2
 

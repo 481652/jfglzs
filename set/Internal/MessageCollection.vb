@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.Runtime.CompilerServices
 Imports System.Runtime.InteropServices
 Imports System.Security.Cryptography
@@ -46,7 +46,7 @@ Namespace setg.Internal
 		Public Sub ExcludeContext()
 			Application.EnableVisualStyles()
 			Application.SetCompatibleTextRenderingDefault(False)
-			CandidateCollection.PrepareContext.load.Show()
+			CandidateCollection.PrepareContext.loadRef.Show()
 			Application.Run()
 		End Sub
 
@@ -164,4 +164,3 @@ Namespace setg.Internal
 		Private Const testCollection As Integer = 2
 	End Module
 End Namespace
-

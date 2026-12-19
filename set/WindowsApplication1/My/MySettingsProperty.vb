@@ -6,7 +6,6 @@ Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 
 Namespace My
-
 	<HideModuleName()>
 	<DebuggerNonUserCode()>
 	<CompilerGenerated()>
@@ -21,4 +20,3 @@ Namespace My
 		End Property
 	End Module
 End Namespace
-

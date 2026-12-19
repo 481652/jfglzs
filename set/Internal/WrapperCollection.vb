@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.Diagnostics
 Imports System.IO
 Imports System.Reflection
@@ -1781,8 +1781,7 @@ Namespace setg.Internal
 	
 		<Flags()>
 		Private Enum AccountCollection
-        None = 0
+			None = 0
 		End Enum
 	End Class
 End Namespace
-

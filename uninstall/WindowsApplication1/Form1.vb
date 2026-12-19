@@ -126,4 +126,3 @@ Namespace WindowsApplication1
 		Private m_Singleton As Timer
 	End Class
 End Namespace
-

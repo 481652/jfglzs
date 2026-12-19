@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.ComponentModel
 Imports System.Diagnostics
 Imports System.Drawing
@@ -159,7 +159,7 @@ Namespace WindowsApplication1
 				Me.Label1.Text = ""
 				Me.Button1.Enabled = False
 				MyBase.Hide()
-				CandidateCollection.PrepareContext.Form1.Show()
+				CandidateCollection.PrepareContext.Form1Ref.Show()
 				Me.Label1.Text = "密码不正确，请重新输入！"
 				Me.TextBox1.Text = ""
 			Catch ex As Exception
@@ -169,6 +169,7 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 			End If
 			Return
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -196,13 +197,14 @@ Namespace WindowsApplication1
 				If Operators.CompareString(left, "", False) <> 0 Then
 				End If
 				MyBase.Hide()
-				CandidateCollection.PrepareContext.Form1.Show()
+				CandidateCollection.PrepareContext.Form1Ref.Show()
 			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	

@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.ComponentModel.Design
 Imports System.Diagnostics
 Imports System.Runtime.CompilerServices
@@ -6,7 +6,6 @@ Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 
 Namespace My
-
 	<HideModuleName()>
 	<CompilerGenerated()>
 	<DebuggerNonUserCode()>
@@ -21,4 +20,3 @@ Namespace My
 		End Property
 	End Module
 End Namespace
-

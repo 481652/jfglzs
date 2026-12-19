@@ -477,4 +477,3 @@ Namespace WindowsApplication1
 		Private m_MerchantWrapper As ToolStripMenuItem
 	End Class
 End Namespace
-

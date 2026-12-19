@@ -90,4 +90,3 @@ Namespace WindowsApplication1
 		Private writerStatus As Label
 	End Class
 End Namespace
-

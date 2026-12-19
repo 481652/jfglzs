@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.ComponentModel.Design
 Imports System.Diagnostics
 Imports System.Runtime.CompilerServices
@@ -21,5 +21,3 @@ Namespace My
 		End Property
 	End Module
 End Namespace
-
-

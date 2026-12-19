@@ -5,7 +5,6 @@ Imports System.Drawing
 Imports System.Runtime.CompilerServices
 Imports System.Threading
 Imports System.Windows.Forms
-Imports Timer = System.Windows.Forms.Timer
 Imports about.Internal
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
@@ -156,6 +155,7 @@ Namespace WindowsApplication1
 			End If
 			Return
 
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -231,6 +231,7 @@ Namespace WindowsApplication1
 			End If
 			Return
 
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	

@@ -40,5 +40,3 @@ Namespace WindowsApplication1.Internal
 		End Sub
 	End Class
 End Namespace
-
-

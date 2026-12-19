@@ -343,6 +343,7 @@ Namespace WindowsApplication1
 			End If
 			Return
 
+			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	

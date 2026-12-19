@@ -1743,8 +1743,7 @@ Namespace zmserv.Internal
 	
 		<Flags()>
 		Private Enum CandidateMock
-        None = 0
+			None = 0
 		End Enum
 	End Class
 End Namespace
-

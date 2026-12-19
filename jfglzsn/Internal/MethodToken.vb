@@ -61,5 +61,3 @@ Namespace WindowsApplication1.Internal
 		Private roleToken As String = ""
 	End Class
 End Namespace
-
-

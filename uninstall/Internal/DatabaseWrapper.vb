@@ -339,4 +339,3 @@ Namespace uninstall.Internal
 		Private Const _CandidateWrapper As Integer = 2
 	End Module
 End Namespace
-

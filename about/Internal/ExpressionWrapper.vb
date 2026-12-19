@@ -43,4 +43,3 @@ Namespace about.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
-

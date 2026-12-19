@@ -24,5 +24,3 @@ Namespace WindowsApplication1.Internal
 		Private Shared m_ProcessToken As Boolean
 	End Class
 End Namespace
-
-

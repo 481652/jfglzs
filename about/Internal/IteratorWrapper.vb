@@ -155,4 +155,3 @@ Namespace about.Internal
 		Private Const _GlobalWrapper As Integer = 2
 	End Module
 End Namespace
-

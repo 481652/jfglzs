@@ -1,4 +1,4 @@
-Imports System
+﻿Imports System
 Imports System.CodeDom.Compiler
 Imports System.ComponentModel
 Imports System.Diagnostics
@@ -18,7 +18,7 @@ Namespace setg.Internal
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
 		<STAThread()>
 		<MethodImpl(MethodImplOptions.NoOptimization)>
-		Public Shared Sub Main(args As String())
+		Friend Shared Sub Main(args As String())
 			Application.SetCompatibleTextRenderingDefault(WindowsFormsApplicationBase.UseCompatibleTextRendering)
 			CandidateCollection.CollectContext.Run(args)
 		End Sub
@@ -36,7 +36,7 @@ Namespace setg.Internal
 	
 		<DebuggerStepThrough()>
 		Protected Overrides Sub OnCreateMainForm()
-			MyBase.MainForm = CandidateCollection.PrepareContext.load
+			MyBase.MainForm = CandidateCollection.PrepareContext.loadRef
 		End Sub
 	End Class
 End Namespace
