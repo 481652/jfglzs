@@ -14,7 +14,7 @@ Namespace zmserv.Internal
 	<DebuggerNonUserCode()>
 	<CompilerGenerated()>
 	<HideModuleName()>
-	Friend NotInheritable Module ThreadMock
+	Friend Module ThreadMock
 	
 		' (get) Token: 0x06000011 RID: 17 RVA: 0x00002277 File Offset: 0x00000477
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
@@ -43,3 +43,4 @@ Namespace zmserv.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
+

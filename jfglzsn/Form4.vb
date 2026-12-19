@@ -6,6 +6,7 @@ Imports System.Runtime.CompilerServices
 Imports System.Runtime.InteropServices
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
@@ -13,7 +14,6 @@ Imports WindowsApplication1.Internal
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form4
 		Inherits Form
 
@@ -282,11 +282,9 @@ Namespace WindowsApplication1
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -308,14 +306,12 @@ Namespace WindowsApplication1
 				If Me.m_RecordToken < 5 Then
 				End If
 				Form4.Beep(2000L, 500L)
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -325,14 +321,12 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 				num2 = num3
 				Dim num4 As Integer = num2 + 1
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num2 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num2 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -392,11 +386,9 @@ Namespace WindowsApplication1
 				ProjectData.EndApp()
 				Dim num8 As Integer = num9 + 1
 				num9 = num2
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num9 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -426,11 +418,9 @@ Namespace WindowsApplication1
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -442,14 +432,12 @@ Namespace WindowsApplication1
 
 				Dim num2 As Integer = 2
 				Interaction.Shell("shutdown /r /f /t 0", AppWinStyle.MinimizedFocus, False, -1)
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -521,3 +509,4 @@ Namespace WindowsApplication1
 		End Structure
 	End Class
 End Namespace
+

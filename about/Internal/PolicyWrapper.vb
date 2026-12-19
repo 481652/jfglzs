@@ -18,7 +18,7 @@ Namespace about.Internal
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
 		<DebuggerHidden()>
 		<MethodImpl(MethodImplOptions.NoOptimization)>
-		Friend Shared Sub RunPolicy(args As String())
+		Friend Shared Sub Main(args As String())
 			Application.SetCompatibleTextRenderingDefault(WindowsFormsApplicationBase.UseCompatibleTextRendering)
 			ClientWrapper.PostPolicy.Run(args)
 		End Sub
@@ -36,7 +36,8 @@ Namespace about.Internal
 	
 		<DebuggerStepThrough()>
 		Protected Overrides Sub OnCreateMainForm()
-			MyBase.MainForm = ClientWrapper.DestroyPolicy.Form1
+			MyBase.MainForm = ClientWrapper.DestroyPolicy.Form1Ref
 		End Sub
 	End Class
 End Namespace
+

@@ -18,7 +18,7 @@ Namespace przs.Internal
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
 		<STAThread()>
 		<MethodImpl(MethodImplOptions.NoOptimization)>
-		Friend Shared Sub ReadAttribute(args As String())
+		Friend Shared Sub Main(args As String())
 			Application.SetCompatibleTextRenderingDefault(WindowsFormsApplicationBase.UseCompatibleTextRendering)
 			Value.SetAttribute.Run(args)
 		End Sub
@@ -36,7 +36,8 @@ Namespace przs.Internal
 	
 		<DebuggerStepThrough()>
 		Protected Overrides Sub OnCreateMainForm()
-			MyBase.MainForm = Value.SetupAttribute.Form1
+			MyBase.MainForm = Value.SetupAttribute.Form1Ref
 		End Sub
 	End Class
 End Namespace
+

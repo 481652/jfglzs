@@ -1765,6 +1765,8 @@ Namespace about.Internal
 	
 		<Flags()>
 		Private Enum VersionControlLabelDocumentSaveOptions
+        None = 0
 		End Enum
 	End Class
 End Namespace
+

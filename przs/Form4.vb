@@ -9,7 +9,6 @@ Imports Microsoft.VisualBasic.CompilerServices
 Imports przs.Internal
 
 ' Token: 0x02000010 RID: 16
-<DesignerGenerated()>
 Public Partial Class Form4
 	Inherits Form
 

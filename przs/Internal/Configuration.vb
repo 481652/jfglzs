@@ -14,7 +14,7 @@ Namespace przs.Internal
 	<CompilerGenerated()>
 	<DebuggerNonUserCode()>
 	<GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")>
-	Friend NotInheritable Module Configuration
+	Friend Module Configuration
 	
 		' (get) Token: 0x06000025 RID: 37 RVA: 0x0000242B File Offset: 0x0000062B
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
@@ -43,3 +43,4 @@ Namespace przs.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
+

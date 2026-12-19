@@ -1,10 +1,10 @@
-﻿Imports System
+Imports System
 Imports System.CodeDom.Compiler
 Imports System.ComponentModel
 Imports System.Diagnostics
 Imports Microsoft.VisualBasic.Devices
 
-Namespace [set].Internal
+Namespace setg.Internal
 
 	<GeneratedCode("MyTemplate", "11.0.0.0")>
 	<EditorBrowsable(EditorBrowsableState.Never)>

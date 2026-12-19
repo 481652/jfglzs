@@ -8,7 +8,6 @@ Imports Microsoft.VisualBasic.CompilerServices
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form3
 		Inherits Form
 
@@ -91,3 +90,4 @@ Namespace WindowsApplication1
 		Private writerStatus As Label
 	End Class
 End Namespace
+

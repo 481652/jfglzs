@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.CodeDom.Compiler
 Imports System.Collections
 Imports System.ComponentModel
@@ -13,11 +13,11 @@ Imports Microsoft.VisualBasic.ApplicationServices
 Imports Microsoft.VisualBasic.CompilerServices
 Imports WindowsApplication1
 
-Namespace [set].Internal
+Namespace setg.Internal
 
 	<GeneratedCode("MyTemplate", "11.0.0.0")>
 	<HideModuleName()>
-	Friend NotInheritable Module CandidateCollection
+	Friend Module CandidateCollection
 	
 		' (get) Token: 0x06000006 RID: 6 RVA: 0x0000223E File Offset: 0x0000043E
 		<HelpKeyword("My.Computer")>
@@ -84,7 +84,7 @@ Namespace [set].Internal
 		Private interceptorCollection As CandidateCollection.AlgoCollection(Of CandidateCollection.ExpressionCollection) = New CandidateCollection.AlgoCollection(Of CandidateCollection.ExpressionCollection)()
 
 	
-		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "My.MyProject.Forms")>
+		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "WindowsApplication1.Internal.ProxyForms")>
 		<EditorBrowsable(EditorBrowsableState.Never)>
 		Friend NotInheritable Class ExceptionCollection
 		
@@ -153,7 +153,7 @@ Namespace [set].Internal
 		
 			' (get) Token: 0x06000012 RID: 18 RVA: 0x000022C2 File Offset: 0x000004C2
 			' (set) Token: 0x06000015 RID: 21 RVA: 0x0000230D File Offset: 0x0000050D
-			Public Property Form1 As Form1
+			Public Property Form1Ref As Form1
 				Get
 					Me.requestCollection = CandidateCollection.ExceptionCollection.ReadContext(Of Form1)(Me.requestCollection)
 					Return Me.requestCollection
@@ -171,7 +171,7 @@ Namespace [set].Internal
 		
 			' (get) Token: 0x06000013 RID: 19 RVA: 0x000022DB File Offset: 0x000004DB
 			' (set) Token: 0x06000016 RID: 22 RVA: 0x00002332 File Offset: 0x00000532
-			Public Property Form3 As Form3
+			Public Property Form3Ref As Form3
 				Get
 					Me.m_BroadcasterCollection = CandidateCollection.ExceptionCollection.ReadContext(Of Form3)(Me.m_BroadcasterCollection)
 					Return Me.m_BroadcasterCollection
@@ -189,7 +189,7 @@ Namespace [set].Internal
 		
 			' (get) Token: 0x06000014 RID: 20 RVA: 0x000022F4 File Offset: 0x000004F4
 			' (set) Token: 0x06000017 RID: 23 RVA: 0x00002357 File Offset: 0x00000557
-			Public Property load As load
+			Public Property loadRef As load
 				Get
 					Me.paramCollection = CandidateCollection.ExceptionCollection.ReadContext(Of load)(Me.paramCollection)
 					Return Me.paramCollection
@@ -219,6 +219,26 @@ Namespace [set].Internal
 		
 			<EditorBrowsable(EditorBrowsableState.Never)>
 			Public paramCollection As load
+
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Shared Function Create__Instance__(Of T As Class)(ByRef instance As T) As T
+				If instance Is Nothing Then
+					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
+						instance = CType(Global.System.Activator.CreateInstance(GetType(T)), T)
+					End If
+				End If
+				Return instance
+			End Function
+
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Shared Sub Dispose__Instance__(Of T As Class)(ByRef instance As T)
+				If instance IsNot Nothing Then
+					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
+						CType(instance, Global.System.IDisposable).Dispose()
+					End If
+				End If
+				instance = Nothing
+			End Sub
 		End Class
 
 	
@@ -304,3 +324,5 @@ Namespace [set].Internal
 		End Class
 	End Module
 End Namespace
+
+

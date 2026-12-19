@@ -18,7 +18,7 @@ Namespace uninstall.Internal
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
 		<STAThread()>
 		<MethodImpl(MethodImplOptions.NoOptimization)>
-		Friend Shared Sub FindConsumer(args As String())
+		Friend Shared Sub Main(args As String())
 			Application.SetCompatibleTextRenderingDefault(WindowsFormsApplicationBase.UseCompatibleTextRendering)
 			Template.CollectConsumer.Run(args)
 		End Sub
@@ -36,7 +36,8 @@ Namespace uninstall.Internal
 	
 		<DebuggerStepThrough()>
 		Protected Overrides Sub OnCreateMainForm()
-			MyBase.MainForm = Template.ResetConsumer.Form1
+			MyBase.MainForm = Template.ResetConsumer.Form1Ref
 		End Sub
 	End Class
 End Namespace
+

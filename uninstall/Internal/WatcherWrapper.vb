@@ -1765,6 +1765,8 @@ Namespace uninstall.Internal
 	
 		<Flags()>
 		Private Enum VisitorWrapper
+        None = 0
 		End Enum
 	End Class
 End Namespace
+

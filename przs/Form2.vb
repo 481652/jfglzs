@@ -6,13 +6,13 @@ Imports System.Runtime.CompilerServices
 Imports System.Runtime.InteropServices
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
 Imports przs.Internal
 
 ' Token: 0x0200000D RID: 13
-<DesignerGenerated()>
 Public Partial Class Form2
 	Inherits Form
 
@@ -255,7 +255,7 @@ Public Partial Class Form2
 			Me.Label2.Text = "密码应该是6位以上的字母或数字，请重新输入！"
 			Me.TextBox1.Text = ""
 			Dim left As String = przs.Internal.Message.CloneAttribute(Strings.Trim(Me.TextBox1.Text))
-			Dim right As String = Conversions.ToString(przs.Internal.Message.PrepareAttribute(Registry.CurrentUser, "Software", "n", ""))
+			Dim right As String = Conversions.ToString(przs.Internal.Message.PrepareAttribute(Microsoft.Win32.Registry.CurrentUser, "Software", "n", ""))
 			If Operators.CompareString(left, right, False) <> 0 Then
 			End If
 			Me.Label2.Text = ""
@@ -266,8 +266,7 @@ Public Partial Class Form2
 			Dim num3 As Integer = num4 + 1
 			num4 = num2
 
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 	End Sub
 
@@ -296,19 +295,17 @@ Public Partial Class Form2
 			Dim num2 As Integer = 2
 			Me.Label2.Text = "ngfxd568bdh158" + Conversions.ToString(Me.pc_num()) + "8bsdg45ybfdhg"
 			Dim text As Object = Me.TextBox1.Text
-			przs.Internal.Message.ConnectAttribute(Registry.CurrentUser, "Software", "dtmm", RuntimeHelpers.GetObjectValue(text), 1)
+			przs.Internal.Message.ConnectAttribute(Microsoft.Win32.Registry.CurrentUser, "Software", "dtmm", RuntimeHelpers.GetObjectValue(text), 1)
 			Dim obj As Object = przs.Internal.Message.CloneAttribute("111111")
-			przs.Internal.Message.ConnectAttribute(Registry.CurrentUser, "Software", "czmm", RuntimeHelpers.GetObjectValue(obj), 1)
+			przs.Internal.Message.ConnectAttribute(Microsoft.Win32.Registry.CurrentUser, "Software", "czmm", RuntimeHelpers.GetObjectValue(obj), 1)
 			NewLateBinding.LateCall(Nothing, GetType(Process), "Start", New Object() { Operators.ConcatenateObject(przs.Internal.Message._Role, "\yz.exe") }, Nothing, Nothing, Nothing, True)
-		Catch obj3 When endfilter(TypeOf obj2 Is Exception And num <> 0 And num3 = 0)
-			Dim ex As Exception = CType(obj3, Exception)
+		Catch ex As Exception
 		End Try
 
 		If num3 <> 0 Then
 			ProjectData.ClearProjectError()
 		End If
 		Return
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	<MethodImpl(MethodImplOptions.NoOptimization)>
@@ -327,11 +324,11 @@ Public Partial Class Form2
 				Dim processesByName As Process() = Process.GetProcessesByName(text2)
 				processesByName(0).Kill()
 				If processesByName.Length = 0 Then
-					Exit For
+					Exit While
 				End If
 				Thread.Sleep(500)
 			End While
-			przs.Internal.Message.ConnectAttribute(Registry.CurrentUser, "Software\Policies\Microsoft\Windows\System", "DisableCMD", 0, 4)
+			przs.Internal.Message.ConnectAttribute(Microsoft.Win32.Registry.CurrentUser, "Software\Policies\Microsoft\Windows\System", "DisableCMD", 0, 4)
 			Interaction.Shell("net stop zmserv", AppWinStyle.Hide, True, -1)
 			Thread.Sleep(3000)
 			Dim processesByName2 As Process() = Process.GetProcessesByName(text)
@@ -346,8 +343,7 @@ Public Partial Class Form2
 			Dim num3 As Integer = num4 + 1
 			num4 = num2
 
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 	End Sub
 
@@ -369,15 +365,13 @@ Public Partial Class Form2
 
 			Dim num2 As Integer = 2
 			Interaction.Shell("shutdown /r /f /t 0", AppWinStyle.MinimizedFocus, False, -1)
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 		If num3 <> 0 Then
 			ProjectData.ClearProjectError()
 		End If
 		Return
 
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Public Function pc_num() As Integer

@@ -1,16 +1,16 @@
-﻿Imports System
+Imports System
 Imports System.ComponentModel.Design
 Imports System.Diagnostics
 Imports System.Runtime.CompilerServices
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 
-Namespace WindowsApplication1.My
+Namespace My
 
 	<HideModuleName()>
 	<CompilerGenerated()>
 	<DebuggerNonUserCode()>
-	Friend NotInheritable Module MySettingsProperty
+	Friend Module MySettingsProperty
 	
 		' (get) Token: 0x06000025 RID: 37 RVA: 0x000023F1 File Offset: 0x000005F1
 		<HelpKeyword("My.Settings")>
@@ -21,3 +21,4 @@ Namespace WindowsApplication1.My
 		End Property
 	End Module
 End Namespace
+

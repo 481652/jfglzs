@@ -9,7 +9,6 @@ Imports Microsoft.VisualBasic.CompilerServices
 Imports przs.Internal
 
 ' Token: 0x0200000B RID: 11
-<DesignerGenerated()>
 Public Partial Class bianhao
 	Inherits Form
 

@@ -14,7 +14,7 @@ Namespace WindowsApplication1.Internal
 	<CompilerGenerated()>
 	<GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")>
 	<DebuggerNonUserCode()>
-	Friend NotInheritable Module ProccesorStatus
+	Public Module ProccesorStatus
 	
 		' (get) Token: 0x06000023 RID: 35 RVA: 0x000023ED File Offset: 0x000005ED
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
@@ -43,3 +43,6 @@ Namespace WindowsApplication1.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
+
+
+

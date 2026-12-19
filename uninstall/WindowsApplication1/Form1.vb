@@ -5,6 +5,7 @@ Imports System.Drawing
 Imports System.Runtime.CompilerServices
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
@@ -12,7 +13,6 @@ Imports uninstall.Internal
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form1
 		Inherits Form
 
@@ -62,19 +62,18 @@ Namespace WindowsApplication1
 				DatabaseWrapper.AssetConsumer()
 				Thread.Sleep(7000)
 				ProjectData.EndApp()
-				Template.ResetConsumer.Form2.Show()
+				Template.ResetConsumer.Form2Ref.Show()
 				Me.Timer2.Enabled = True
 				Dim num11 As Integer = num12 + 1
 				num12 = num2
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num12 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 		End Sub
 
 	
 		Private Sub ReadConsumer(sender As Object, e As EventArgs)
-			If Not Template.ResetConsumer.Form2.Visible Then
-				Template.ResetConsumer.Form2.Show()
+			If Not Template.ResetConsumer.Form2Ref.Visible Then
+				Template.ResetConsumer.Form2Ref.Show()
 			End If
 		End Sub
 
@@ -127,3 +126,4 @@ Namespace WindowsApplication1
 		Private m_Singleton As Timer
 	End Class
 End Namespace
+

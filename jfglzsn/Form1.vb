@@ -14,6 +14,7 @@ Imports System.ServiceProcess
 Imports System.Text
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
@@ -21,7 +22,6 @@ Imports WindowsApplication1.Internal
 
 Namespace WindowsApplication1
 	
-	<DesignerGenerated()>
 	Public Partial Class Form1
 		Inherits Form
 
@@ -64,9 +64,9 @@ Namespace WindowsApplication1
 
 		Private Declare Ansi Function NtResumeProcess Lib "ntdll.dll" (hProcess As IntPtr) As Integer
 
-		Private Declare Function RtlAdjustPrivilege (Privilege As Integer, Enable As Integer, CurrentThread As Integer, ByRef Enabled As Integer) As Integer
+		Private Declare Function RtlAdjustPrivilege Lib "ntdll.dll" (Privilege As Integer, Enable As Integer, CurrentThread As Integer, ByRef Enabled As Integer) As Integer
 
-		Private Declare Function NtShutdownSystem (ShutdownOption As Integer) As Integer
+		Private Declare Function NtShutdownSystem Lib "ntdll.dll" (ShutdownOption As Integer) As Integer
 
 		Private Declare Ansi Function SetForegroundWindow Lib "user32" (hWnd As IntPtr) As Boolean
 
@@ -76,9 +76,9 @@ Namespace WindowsApplication1
 
 		Private Declare Ansi Function GetWindowThreadProcessId Lib "user32" (hWnd As IntPtr, ByRef lpdwProcessId As Integer) As Integer
 
-		Private Declare Ansi Sub keybd_event (bVk As Byte, bScan As Byte, dwFlags As Integer, dwExtraInfo As Integer)
+		Private Declare Ansi Sub keybd_event Lib "user32" (bVk As Byte, bScan As Byte, dwFlags As Integer, dwExtraInfo As Integer)
 
-		Private Declare Function BlockInput (fBlockIt As Boolean) As Boolean
+		Private Declare Function BlockInput Lib "user32" (fBlockIt As Boolean) As Boolean
 
 		Private Sub CompareState(sender As Object, e As EventArgs)
 			Try
@@ -95,8 +95,8 @@ Namespace WindowsApplication1
 				End If
 				If Me._CustomerStatus = 10L Then
 					Me.Timer_wangluo.Enabled = True
-					Dim left2 As Object = Me.CheckProcessStatus(Me.m_ResolverStatus)
-					If Operators.ConditionalCompareObjectEqual(left2, Form1.ProcessStatus.NotFound, False) Then
+				Dim leftCheck As Object = Me.CheckProcessStatus(Me.m_ResolverStatus)
+				If Operators.ConditionalCompareObjectEqual(leftCheck, Form1.ProcessStatus.NotFound, False) Then
 						If Not File.Exists(Me.m_ImporterStatus) Then
 							Me.m_PredicateStatus = Me.m_ImporterStatus + "2"
 							File.Copy(Me.m_PredicateStatus, Me.m_ImporterStatus)
@@ -115,7 +115,6 @@ Namespace WindowsApplication1
 						Me.Timer_usb.Enabled = True
 					End If
 				End If
-			End If
 			If Me._CustomerStatus = 12L Then
 				left2 = Me.CheckProcessStatus(Me.m_ResolverStatus)
 				If Operators.ConditionalCompareObjectNotEqual(left2, Form1.ProcessStatus.NotFound, False) Then
@@ -123,11 +122,13 @@ Namespace WindowsApplication1
 				End If
 				Me.Timer_main.Enabled = False
 			End If
+		Catch ex As Exception
+		End Try
 		End Sub
 
 		Private Sub ValidateState(sender As Object, e As EventArgs)
-			If Not TokenStatus.DisableState.Form2.Visible Then
-				TokenStatus.DisableState.Form2.Show()
+			If Not TokenStatus.DisableState.Form2Ref.Visible Then
+				TokenStatus.DisableState.Form2Ref.Show()
 			End If
 		End Sub
 
@@ -181,8 +182,8 @@ Namespace WindowsApplication1
 					FilterStatus.ReadState(Registry.LocalMachine, "SYSTEM\ControlSet001\Services\usbstor", "Start", 4, 4)
 					FilterStatus.ReadState(Registry.LocalMachine, "SYSTEM\ControlSet002\Services\usbstor", "Start", 4, 4)
 					FilterStatus.ReadState(Registry.LocalMachine, "SYSTEM\ControlSet003\Services\usbstor", "Start", 4, 4)
-					TokenStatus.DisableState.Form2.shuoming.Text = "你修改注册表企图使用U盘！请重新启动电脑。"
-					TokenStatus.DisableState.Form2.Show()
+					TokenStatus.DisableState.Form2Ref.shuoming.Text = "你修改注册表企图使用U盘！请重新启动电脑。"
+					TokenStatus.DisableState.Form2Ref.Show()
 					Me.Timer2.Enabled = True
 				End If
 			Catch
@@ -200,8 +201,8 @@ Namespace WindowsApplication1
 						For i As Integer = 0 To upperBound
 							Dim processName As String = Strings.Replace(Me._AccountStatus(i), ".exe", "", 1, -1, CompareMethod.Binary)
 							If Not Me.InterruptState(processName) Then
-								TokenStatus.DisableState.Form2.shuoming.Text = "电子教室进程未找到或本地连接IP地址错误！请重新启动电脑。"
-								TokenStatus.DisableState.Form2.Show()
+								TokenStatus.DisableState.Form2Ref.shuoming.Text = "电子教室进程未找到或本地连接IP地址错误！请重新启动电脑。"
+								TokenStatus.DisableState.Form2Ref.Show()
 								Me.Timer2.Enabled = True
 							End If
 						Next
@@ -211,7 +212,7 @@ Namespace WindowsApplication1
 							Case Form1.ProcessStatus.Running
 								Me.m_ValueStatus = 0
 								If Me._PolicyStatus Then
-									TokenStatus.DisableState.Form3.Close()
+									TokenStatus.DisableState.Form3Ref.Close()
 								End If
 								Me._PolicyStatus = False
 							Case Form1.ProcessStatus.Suspended
@@ -233,13 +234,13 @@ Namespace WindowsApplication1
 					Process.Start("shutdown", "/s /f /t 0")
 				End If
 				If Me.m_ValueStatus > 10 Then
-					TokenStatus.DisableState.Form2.shuoming.Text = "电子教室程序被暂停！"
-					TokenStatus.DisableState.Form2.Show()
+					TokenStatus.DisableState.Form2Ref.shuoming.Text = "电子教室程序被暂停！"
+					TokenStatus.DisableState.Form2Ref.Show()
 					Me.Timer2.Enabled = True
 				ElseIf Me.m_ValueStatus > 8 Then
 					Me._PolicyStatus = True
-					TokenStatus.DisableState.Form3.shuoming.Text = "电子教室程序被暂停！"
-					TokenStatus.DisableState.Form3.Show()
+					TokenStatus.DisableState.Form3Ref.shuoming.Text = "电子教室程序被暂停！"
+					TokenStatus.DisableState.Form3Ref.Show()
 				End If
 				Return
 			Catch
@@ -256,33 +257,32 @@ Namespace WindowsApplication1
 				If String.IsNullOrEmpty(wiredNetworkIP) Then
 					Me.m_IndexerStatus += 1
 					If Me.m_IndexerStatus > 5 Then
-						TokenStatus.DisableState.Form3.shuoming.Text = "你拔了网线或禁用了网络连接！"
-						TokenStatus.DisableState.Form3.shuoming2.Text = "请马上恢复网络，否则会全屏锁定！"
-						TokenStatus.DisableState.Form3.Show()
+						TokenStatus.DisableState.Form3Ref.shuoming.Text = "你拔了网线或禁用了网络连接！"
+						TokenStatus.DisableState.Form3Ref.shuoming2.Text = "请马上恢复网络，否则会全屏锁定！"
+						TokenStatus.DisableState.Form3Ref.Show()
 					Else
-						TokenStatus.DisableState.Form3.Close()
-						TokenStatus.DisableState.Form2.shuoming.Text = "你拔了网线或禁用了网络连接！"
-						TokenStatus.DisableState.Form2.shuoming2.Text = "请重新启动电脑！"
-						TokenStatus.DisableState.Form2.Show()
+						TokenStatus.DisableState.Form3Ref.Close()
+						TokenStatus.DisableState.Form2Ref.shuoming.Text = "你拔了网线或禁用了网络连接！"
+						TokenStatus.DisableState.Form2Ref.shuoming2.Text = "请重新启动电脑！"
+						TokenStatus.DisableState.Form2Ref.Show()
 						Me.Timer2.Enabled = True
 					End If
-				End If
 			ElseIf Operators.CompareString(wiredNetworkIP, Me._InstanceStatus, False) <> 0 AndAlso Operators.CompareString(Me._InstanceStatus, "", False) <> 0 Then
 				Me.m_IndexerStatus += 1
 				If Me.m_IndexerStatus > 5 Then
-					TokenStatus.DisableState.Form3.Close()
-					TokenStatus.DisableState.Form2.shuoming.Text = "你修改了IP地址！原地址为:" + Me._InstanceStatus
-					TokenStatus.DisableState.Form2.shuoming2.Text = "请重新启动电脑！"
-					TokenStatus.DisableState.Form2.Show()
+					TokenStatus.DisableState.Form3Ref.Close()
+					TokenStatus.DisableState.Form2Ref.shuoming.Text = "你修改了IP地址！原地址为:" + Me._InstanceStatus
+					TokenStatus.DisableState.Form2Ref.shuoming2.Text = "请重新启动电脑！"
+					TokenStatus.DisableState.Form2Ref.Show()
 					Me.Timer2.Enabled = True
 				Else
 					Me._RequestStatus = True
-					TokenStatus.DisableState.Form3.shuoming.Text = "你修改了IP地址！原地址为:" + Me._InstanceStatus
-					TokenStatus.DisableState.Form3.shuoming2.Text = "请马上恢复网络，否则会全屏锁定！"
-					TokenStatus.DisableState.Form3.Show()
+					TokenStatus.DisableState.Form3Ref.shuoming.Text = "你修改了IP地址！原地址为:" + Me._InstanceStatus
+					TokenStatus.DisableState.Form3Ref.shuoming2.Text = "请马上恢复网络，否则会全屏锁定！"
+					TokenStatus.DisableState.Form3Ref.Show()
 				End If
 			ElseIf Me._RequestStatus OrElse Me._AttributeStatus Then
-				TokenStatus.DisableState.Form3.Close()
+				TokenStatus.DisableState.Form3Ref.Close()
 			End If
 			Me._RequestStatus = False
 			Me._AttributeStatus = False
@@ -318,18 +318,18 @@ Namespace WindowsApplication1
 								If processMatched Then
 									Select Case Me._QueueStatus
 										Case <= 10
-											MyBase.BeginInvoke(AddressOf Me.ConcatState)
+											MyBase.BeginInvoke(New Action(AddressOf Me.ConcatState))
 										Case <= 16
 											processById.Kill()
-											MyBase.BeginInvoke(AddressOf Me.VerifyState)
+											MyBase.BeginInvoke(New Action(AddressOf Me.VerifyState))
 										Case <= 21
 											If Me.messageStatus <> 1 Then
 												processById.Kill()
-												MyBase.BeginInvoke(AddressOf Me.VerifyState)
+												MyBase.BeginInvoke(New Action(AddressOf Me.VerifyState))
 											End If
 										Case Else
 											processById.Kill()
-											MyBase.BeginInvoke(AddressOf Me.VerifyState)
+											MyBase.BeginInvoke(New Action(AddressOf Me.VerifyState))
 											processById.WaitForExit(1000)
 											FileSystem.Kill(fileName)
 									End Select
@@ -341,25 +341,25 @@ Namespace WindowsApplication1
 										processById.Kill()
 										Return
 									Case 5
-										MyBase.BeginInvoke(AddressOf Me.VerifyState)
+										MyBase.BeginInvoke(New Action(AddressOf Me.VerifyState))
 										Thread.Sleep(2000)
 										processById.Kill()
 										Return
 									Case 6
-										MyBase.BeginInvoke(AddressOf Me.VerifyState)
+										MyBase.BeginInvoke(New Action(AddressOf Me.VerifyState))
 										Thread.Sleep(500)
 										processById.Kill()
 										Return
 									Case > 50
 										processById.Kill()
-										MyBase.BeginInvoke(AddressOf Me.VerifyState)
+										MyBase.BeginInvoke(New Action(AddressOf Me.VerifyState))
 										processById.WaitForExit(1000)
 										FileSystem.Kill(fileName)
 										Return
 									Case Else
 										processById.Kill()
 										If Me._ListenerStatus <> 43 Then
-											MyBase.BeginInvoke(AddressOf Me.VerifyState)
+											MyBase.BeginInvoke(New Action(AddressOf Me.VerifyState))
 										End If
 										Return
 								End Select
@@ -380,10 +380,10 @@ Namespace WindowsApplication1
 				If Conversions.ToBoolean(Operators.OrObject(Operators.CompareObjectEqual(standardFirewall, "1", False), Operators.CompareObjectEqual(publicFirewall, "1", False))) Then
 					Me._PoolStatus += 1
 					If Me._PoolStatus > 5 Then
-						TokenStatus.DisableState.Form3.Close()
-						TokenStatus.DisableState.Form2.shuoming.Text = "你启用了防火墙，危害电子教室的运行！"
-						TokenStatus.DisableState.Form2.shuoming2.Text = "请重新启动电脑！"
-						TokenStatus.DisableState.Form2.Show()
+						TokenStatus.DisableState.Form3Ref.Close()
+						TokenStatus.DisableState.Form2Ref.shuoming.Text = "你启用了防火墙，危害电子教室的运行！"
+						TokenStatus.DisableState.Form2Ref.shuoming2.Text = "请重新启动电脑！"
+						TokenStatus.DisableState.Form2Ref.Show()
 						Me.Timer2.Enabled = True
 					Else
 						FilterStatus.ReadState(Registry.CurrentUser, "Software\Policies\Microsoft\Windows\System", "DisableCMD", 0, 4)
@@ -391,12 +391,12 @@ Namespace WindowsApplication1
 						FilterStatus.ReadState(Registry.LocalMachine, "SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\StandardProfile", "EnableFirewall", 0, 4)
 						FilterStatus.ReadState(Registry.LocalMachine, "SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\PublicProfile", "EnableFirewall", 0, 4)
 						Me.m_AuthenticationStatus = True
-						TokenStatus.DisableState.Form3.shuoming.Text = "你启用了防火墙，危害电子教室的运行！"
-						TokenStatus.DisableState.Form3.shuoming2.Text = "现在助手强制关闭防火墙！"
-						TokenStatus.DisableState.Form3.Show()
+						TokenStatus.DisableState.Form3Ref.shuoming.Text = "你启用了防火墙，危害电子教室的运行！"
+						TokenStatus.DisableState.Form3Ref.shuoming2.Text = "现在助手强制关闭防火墙！"
+						TokenStatus.DisableState.Form3Ref.Show()
 					End If
 				ElseIf Me.m_AuthenticationStatus Then
-					TokenStatus.DisableState.Form3.Close()
+					TokenStatus.DisableState.Form3Ref.Close()
 					Me.m_AuthenticationStatus = False
 				End If
 				Return
@@ -411,19 +411,19 @@ Namespace WindowsApplication1
 				If Operators.ConditionalCompareObjectNotEqual(passwordValue, Me._MockStatus, False) Then
 					Me._ProcessStatus += 1
 					FilterStatus.ReadState(Registry.CurrentUser, "Software", "n", Me._MockStatus, 1)
-					TokenStatus.DisableState.Form3.shuoming.Text = "你修改了助手的密码！"
-					TokenStatus.DisableState.Form3.shuoming2.Text = "现在强制恢复密码！"
-					TokenStatus.DisableState.Form3.Show()
+					TokenStatus.DisableState.Form3Ref.shuoming.Text = "你修改了助手的密码！"
+					TokenStatus.DisableState.Form3Ref.shuoming2.Text = "现在强制恢复密码！"
+					TokenStatus.DisableState.Form3Ref.Show()
 					Me._ListStatus = True
 					If Me._ProcessStatus > 25 Then
-						TokenStatus.DisableState.Form3.Close()
-						TokenStatus.DisableState.Form2.shuoming.Text = "你修改了助手的密码！"
-						TokenStatus.DisableState.Form2.shuoming2.Text = "请重新启动电脑！"
-						TokenStatus.DisableState.Form2.Show()
+						TokenStatus.DisableState.Form3Ref.Close()
+						TokenStatus.DisableState.Form2Ref.shuoming.Text = "你修改了助手的密码！"
+						TokenStatus.DisableState.Form2Ref.shuoming2.Text = "请重新启动电脑！"
+						TokenStatus.DisableState.Form2Ref.Show()
 						Me.Timer2.Enabled = True
 					End If
 				ElseIf Me._ListStatus Then
-					TokenStatus.DisableState.Form3.Close()
+					TokenStatus.DisableState.Form3Ref.Close()
 					Me._ListStatus = False
 				End If
 				Dim prozsRun As Object = RuntimeHelpers.GetObjectValue(FilterStatus.SearchState(Registry.LocalMachine, "SOFTWARE\MICROSOFT\WINDOWS\CURRENTVERSION\RUN", "prozs", ""))
@@ -458,18 +458,18 @@ Namespace WindowsApplication1
 				End Select
 				If channelId <> Me.m_InfoStatus Or autoLogin <> Me._InvocationStatus Then
 					Me.m_TaskStatus += 1
-					TokenStatus.DisableState.Form3.shuoming.Text = "你修改了极域电子教室的参数！"
-					TokenStatus.DisableState.Form3.shuoming2.Text = "请马上恢复，否则会锁屏！"
-					TokenStatus.DisableState.Form3.Show()
+					TokenStatus.DisableState.Form3Ref.shuoming.Text = "你修改了极域电子教室的参数！"
+					TokenStatus.DisableState.Form3Ref.shuoming2.Text = "请马上恢复，否则会锁屏！"
+					TokenStatus.DisableState.Form3Ref.Show()
 					Me.m_SingletonStatus = True
 				ElseIf Me.m_SingletonStatus Then
-					TokenStatus.DisableState.Form3.Close()
+					TokenStatus.DisableState.Form3Ref.Close()
 					Me.m_SingletonStatus = False
 				End If
 				If Me.m_TaskStatus > 5 Then
-					TokenStatus.DisableState.Form3.Close()
-					TokenStatus.DisableState.Form2.shuoming.Text = "你修改了极域电子教室的参数！"
-					TokenStatus.DisableState.Form2.Show()
+					TokenStatus.DisableState.Form3Ref.Close()
+					TokenStatus.DisableState.Form2Ref.shuoming.Text = "你修改了极域电子教室的参数！"
+					TokenStatus.DisableState.Form2Ref.Show()
 					Me.Timer2.Enabled = True
 				End If
 				If Me.m_RoleStatus Then
@@ -477,28 +477,28 @@ Namespace WindowsApplication1
 					Me.m_ReponseStatus.Refresh()
 					If Me.m_ComposerStatus.Status = CType(0, ServiceControllerStatus) Or Me.m_ReponseStatus.Status = CType(0, ServiceControllerStatus) Then
 						Me._ExceptionStatus += 1
-						TokenStatus.DisableState.Form3.shuoming.Text = "极域电子教室的2个重要服务不存在！"
-						TokenStatus.DisableState.Form3.Show()
+						TokenStatus.DisableState.Form3Ref.shuoming.Text = "极域电子教室的2个重要服务不存在！"
+						TokenStatus.DisableState.Form3Ref.Show()
 						Me.m_ComparatorStatus = True
 					End If
 				End If
 				If Me.m_ComposerStatus.Status = ServiceControllerStatus.Running And Me.m_ReponseStatus.Status = ServiceControllerStatus.Running Then
 					If Me.m_ComparatorStatus Then
-						TokenStatus.DisableState.Form3.Close()
+						TokenStatus.DisableState.Form3Ref.Close()
 					End If
 					Me.m_ComparatorStatus = False
 				Else
 					Me.m_ComposerStatus.Start()
 					Me.m_ReponseStatus.Start()
 					Me._ExceptionStatus += 1
-					TokenStatus.DisableState.Form3.shuoming.Text = "极域电子教室的2个重要服务停止！"
-					TokenStatus.DisableState.Form3.Show()
+					TokenStatus.DisableState.Form3Ref.shuoming.Text = "极域电子教室的2个重要服务停止！"
+					TokenStatus.DisableState.Form3Ref.Show()
 					Me.m_ComparatorStatus = True
 				End If
 				If Me._ExceptionStatus > 5 Then
-					TokenStatus.DisableState.Form3.Close()
-					TokenStatus.DisableState.Form2.shuoming.Text = "极域电子教室的2个重要服务停止！"
-					TokenStatus.DisableState.Form2.Show()
+					TokenStatus.DisableState.Form3Ref.Close()
+					TokenStatus.DisableState.Form2Ref.shuoming.Text = "极域电子教室的2个重要服务停止！"
+					TokenStatus.DisableState.Form2Ref.Show()
 					Me.Timer2.Enabled = True
 				End If
 				Return
@@ -523,7 +523,7 @@ Namespace WindowsApplication1
 		Private Sub DefineState(sender As Object, e As EventArgs)
 			If Operators.CompareString(Conversions.ToString(FilterStatus.SearchState(Registry.LocalMachine, "SOFTWARE\Microsoft\Windows NT\CurrentVersion\Image File Execution Options\route.exe", "Debugger", "")), "null", False) = 0 Then
 				If Me._ServerStatus Then
-					TokenStatus.DisableState.Form3.Close()
+					TokenStatus.DisableState.Form3Ref.Close()
 				End If
 				Me._ServerStatus = False
 				Return
@@ -532,15 +532,15 @@ Namespace WindowsApplication1
 			If Me.m_ValStatus <= 5 Then
 				Me.FindState("http://" + Me.attrStatus + "/hmd_net.txt", "on")
 				Me._ServerStatus = True
-				TokenStatus.DisableState.Form3.shuoming.Text = "你修改了小助手r设置！"
-				TokenStatus.DisableState.Form3.shuoming2.Text = "现在助手强制恢复！"
-				TokenStatus.DisableState.Form3.Show()
+				TokenStatus.DisableState.Form3Ref.shuoming.Text = "你修改了小助手r设置！"
+				TokenStatus.DisableState.Form3Ref.shuoming2.Text = "现在助手强制恢复！"
+				TokenStatus.DisableState.Form3Ref.Show()
 				Return
 			End If
-			TokenStatus.DisableState.Form3.Close()
-			TokenStatus.DisableState.Form2.shuoming.Text = "你修改了小助手r设置！"
-			TokenStatus.DisableState.Form2.shuoming2.Text = "请重新启动电脑！"
-			TokenStatus.DisableState.Form2.Show()
+			TokenStatus.DisableState.Form3Ref.Close()
+			TokenStatus.DisableState.Form2Ref.shuoming.Text = "你修改了小助手r设置！"
+			TokenStatus.DisableState.Form2Ref.shuoming2.Text = "请重新启动电脑！"
+			TokenStatus.DisableState.Form2Ref.Show()
 			Me.Timer2.Enabled = True
 		End Sub
 
@@ -733,10 +733,8 @@ Namespace WindowsApplication1
 				End If
 				Me.messageStatus = Conversions.ToInteger(FilterStatus.SearchState(Registry.CurrentUser, "Software\jfglzs", "gaowei", 2))
 				num12 = num2
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num12 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -768,15 +766,13 @@ Namespace WindowsApplication1
 					End If
 				Next
 				result = String.Empty
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return result
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Function
 
 	
@@ -785,7 +781,7 @@ Namespace WindowsApplication1
 			While True
 				num = Strings.InStr(num, string_1, string_0, CompareMethod.Binary)
 				If num = 0 Then
-					Exit For
+					Exit While
 				End If
 				num += 1
 				num2 += 1
@@ -851,8 +847,8 @@ Namespace WindowsApplication1
 
 	
 		Private Sub CreateState(sender As Object, e As EventArgs)
-			If Not TokenStatus.DisableState.Form4.Visible Then
-				TokenStatus.DisableState.Form4.Show()
+			If Not TokenStatus.DisableState.Form4Ref.Visible Then
+				TokenStatus.DisableState.Form4Ref.Show()
 			End If
 		End Sub
 
@@ -866,22 +862,22 @@ Namespace WindowsApplication1
 
 	
 		Private Sub VerifyState()
-			TokenStatus.DisableState.Form3.shuoming.Text = "你运行的软件违规！如有误判，请老师拍照与作者QQ联系。"
+			TokenStatus.DisableState.Form3Ref.shuoming.Text = "你运行的软件违规！如有误判，请老师拍照与作者QQ联系。"
 			If Me._ListenerStatus = 6 Then
-				TokenStatus.DisableState.Form3.shuoming.Text = "注：电脑死机时，不能用任务管理器，可同时按ctrl+alt+del三个键，点 注销 ，电脑不会自动还原。"
+				TokenStatus.DisableState.Form3Ref.shuoming.Text = "注：电脑死机时，不能用任务管理器，可同时按ctrl+alt+del三个键，点 注销 ，电脑不会自动还原。"
 			End If
 			If Me._QueueStatus >= 17 And Me._QueueStatus <= 21 Then
-				TokenStatus.DisableState.Form3.shuoming.Text = "本电脑禁止使用解压软件，如果确有需要，请老师来退出小助手。"
+				TokenStatus.DisableState.Form3Ref.shuoming.Text = "本电脑禁止使用解压软件，如果确有需要，请老师来退出小助手。"
 			End If
-			TokenStatus.DisableState.Form3.shuoming3.Text = "w4yw4y3tq3yszz" + Strings.Replace(Me.m_TokenizerStatus, ".exe", "", 1, -1, CompareMethod.Binary) + "mmfnfxhghrts"
-			TokenStatus.DisableState.Form3.Show()
+			TokenStatus.DisableState.Form3Ref.shuoming3.Text = "w4yw4y3tq3yszz" + Strings.Replace(Me.m_TokenizerStatus, ".exe", "", 1, -1, CompareMethod.Binary) + "mmfnfxhghrts"
+			TokenStatus.DisableState.Form3Ref.Show()
 		End Sub
 
 	
 		Private Sub ConcatState()
-			TokenStatus.DisableState.Form2.shuoming.Text = "你运行了杀毒类、虚拟机类的软件！危害电子教室运行，如有误判，请老师拍照与作者QQ联系。"
-			TokenStatus.DisableState.Form2.shuoming3.Text = "gyhrw4yw4y3tq3yszz" + Strings.Replace(Me.m_TokenizerStatus, ".exe", "", 1, -1, CompareMethod.Binary) + "mmfnfxhghrts"
-			TokenStatus.DisableState.Form2.Show()
+			TokenStatus.DisableState.Form2Ref.shuoming.Text = "你运行了杀毒类、虚拟机类的软件！危害电子教室运行，如有误判，请老师拍照与作者QQ联系。"
+			TokenStatus.DisableState.Form2Ref.shuoming3.Text = "gyhrw4yw4y3tq3yszz" + Strings.Replace(Me.m_TokenizerStatus, ".exe", "", 1, -1, CompareMethod.Binary) + "mmfnfxhghrts"
+			TokenStatus.DisableState.Form2Ref.Show()
 			Me.Timer2.Enabled = True
 		End Sub
 
@@ -979,10 +975,8 @@ Namespace WindowsApplication1
 				Interaction.Shell("ipconfig /flushdns", AppWinStyle.Hide, True, -1)
 				Dim num19 As Integer = num20 + 1
 				num20 = num2
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num20 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -992,7 +986,7 @@ Namespace WindowsApplication1
 				result = False
 			Else
 				Try
-					If New Ping().Send(string_0, int_0).Status Is Nothing Then
+					If New Ping().Send(string_0, int_0) Is Nothing Then
 						result = True
 					Else
 						result = False
@@ -1718,3 +1712,6 @@ Namespace WindowsApplication1
 		End Enum
 	End Class
 End Namespace
+
+
+

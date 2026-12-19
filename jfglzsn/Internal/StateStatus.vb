@@ -18,7 +18,7 @@ Namespace WindowsApplication1.Internal
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
 		<STAThread()>
 		<MethodImpl(MethodImplOptions.NoOptimization)>
-		Friend Shared Sub MoveState(args As String())
+		Friend Shared Sub Main(args As String())
 			Application.SetCompatibleTextRenderingDefault(WindowsFormsApplicationBase.UseCompatibleTextRendering)
 			TokenStatus.RegisterState.Run(args)
 		End Sub
@@ -36,7 +36,9 @@ Namespace WindowsApplication1.Internal
 	
 		<DebuggerStepThrough()>
 		Protected Overrides Sub OnCreateMainForm()
-			MyBase.MainForm = TokenStatus.DisableState.Form1
+			MyBase.MainForm = TokenStatus.DisableState.Form1Ref
 		End Sub
 	End Class
 End Namespace
+
+

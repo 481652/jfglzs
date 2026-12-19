@@ -11,7 +11,6 @@ Imports Microsoft.Win32
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form1
 		Inherits Form
 
@@ -27,7 +26,7 @@ Namespace WindowsApplication1
 				Process.Start(Application.StartupPath + "\set.exe")
 				Return
 			End If
-			ClientWrapper.DestroyPolicy.Form3.Show()
+			ClientWrapper.DestroyPolicy.Form3Ref.Show()
 		End Sub
 
 	
@@ -478,3 +477,4 @@ Namespace WindowsApplication1
 		Private m_MerchantWrapper As ToolStripMenuItem
 	End Class
 End Namespace
+

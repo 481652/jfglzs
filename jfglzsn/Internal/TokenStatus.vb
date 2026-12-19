@@ -16,7 +16,7 @@ Namespace WindowsApplication1.Internal
 
 	<GeneratedCode("MyTemplate", "11.0.0.0")>
 	<HideModuleName()>
-	Friend NotInheritable Module TokenStatus
+	Public Module TokenStatus
 	
 		' (get) Token: 0x06000006 RID: 6 RVA: 0x0000223E File Offset: 0x0000043E
 		<HelpKeyword("My.Computer")>
@@ -83,7 +83,7 @@ Namespace WindowsApplication1.Internal
 		Private _SpecificationStatus As TokenStatus.RequestToken(Of TokenStatus.ListToken) = New TokenStatus.RequestToken(Of TokenStatus.ListToken)()
 
 	
-		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "My.MyProject.Forms")>
+		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "WindowsApplication1.Internal.ProxyForms")>
 		<EditorBrowsable(EditorBrowsableState.Never)>
 		Friend NotInheritable Class AttributeToken
 		
@@ -134,8 +134,29 @@ Namespace WindowsApplication1.Internal
 		
 			<EditorBrowsable(EditorBrowsableState.Never)>
 			Public Overrides Function GetHashCode() As Integer
-				Return MyBase.GetHashCode()
 			End Function
+
+
+<EditorBrowsable(EditorBrowsableState.Never)>
+Public Shared Function Create__Instance__(Of T As Class)(ByRef instance As T) As T
+If instance Is Nothing Then
+If GetType(T).IsSubclassOf(GetType(Component)) OrElse GetType(T).Equals(GetType(Component)) Then
+instance = CType(Activator.CreateInstance(GetType(T)), T)
+End If
+End If
+Return instance
+End Function
+
+<EditorBrowsable(EditorBrowsableState.Never)>
+Public Shared Sub Dispose__Instance__(Of T As Class)(ByRef instance As T)
+If instance IsNot Nothing Then
+If GetType(T).IsSubclassOf(GetType(Component)) OrElse GetType(T).Equals(GetType(Component)) Then
+CType(instance, IDisposable).Dispose()
+End If
+End If
+instance = Nothing
+End Sub
+
 
 		
 			<EditorBrowsable(EditorBrowsableState.Never)>
@@ -152,7 +173,7 @@ Namespace WindowsApplication1.Internal
 		
 			' (get) Token: 0x06000012 RID: 18 RVA: 0x000022C2 File Offset: 0x000004C2
 			' (set) Token: 0x06000016 RID: 22 RVA: 0x00002326 File Offset: 0x00000526
-			Public Property Form1 As Form1
+			Public Property Form1Ref As Form1
 				Get
 					Me.m_PolicyToken = TokenStatus.AttributeToken.StartStatus(Of Form1)(Me.m_PolicyToken)
 					Return Me.m_PolicyToken
@@ -170,7 +191,7 @@ Namespace WindowsApplication1.Internal
 		
 			' (get) Token: 0x06000013 RID: 19 RVA: 0x000022DB File Offset: 0x000004DB
 			' (set) Token: 0x06000017 RID: 23 RVA: 0x0000234B File Offset: 0x0000054B
-			Public Property Form2 As Form2
+			Public Property Form2Ref As Form2
 				Get
 					Me.authenticationToken = TokenStatus.AttributeToken.StartStatus(Of Form2)(Me.authenticationToken)
 					Return Me.authenticationToken
@@ -188,7 +209,7 @@ Namespace WindowsApplication1.Internal
 		
 			' (get) Token: 0x06000014 RID: 20 RVA: 0x000022F4 File Offset: 0x000004F4
 			' (set) Token: 0x06000018 RID: 24 RVA: 0x00002370 File Offset: 0x00000570
-			Public Property Form3 As Form3
+			Public Property Form3Ref As Form3
 				Get
 					Me.m_SingletonToken = TokenStatus.AttributeToken.StartStatus(Of Form3)(Me.m_SingletonToken)
 					Return Me.m_SingletonToken
@@ -206,7 +227,7 @@ Namespace WindowsApplication1.Internal
 		
 			' (get) Token: 0x06000015 RID: 21 RVA: 0x0000230D File Offset: 0x0000050D
 			' (set) Token: 0x06000019 RID: 25 RVA: 0x00002395 File Offset: 0x00000595
-			Public Property Form4 As Form4
+			Public Property Form4Ref As Form4
 				Get
 					Me.comparatorToken = TokenStatus.AttributeToken.StartStatus(Of Form4)(Me.comparatorToken)
 					Return Me.comparatorToken
@@ -325,3 +346,8 @@ Namespace WindowsApplication1.Internal
 		End Class
 	End Module
 End Namespace
+
+
+
+
+

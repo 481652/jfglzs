@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.ComponentModel
 Imports System.Diagnostics
 Imports System.Drawing
@@ -6,11 +6,10 @@ Imports System.Runtime.CompilerServices
 Imports System.Windows.Forms
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
-Imports [set].Internal
+Imports setg.Internal
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form3
 		Inherits Form
 
@@ -113,15 +112,13 @@ Namespace WindowsApplication1
 				End If
 				Me.Label2.ForeColor = Color.Red
 				Me.Label2.Text = "因权限不够设置不成功，请打开机房管理助手的安装文件夹（C盘j开头的文件夹），右击文件set.exe，选择 以管理员身份运行，再次设置。"
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	

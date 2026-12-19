@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Diagnostics
 Imports System.IO
 Imports System.Reflection
@@ -6,7 +6,7 @@ Imports System.Runtime.InteropServices
 Imports System.Security.Cryptography
 Imports System.Text
 
-Namespace [set].Internal
+Namespace setg.Internal
 
 	Friend Class WrapperCollection
 	
@@ -1781,6 +1781,8 @@ Namespace [set].Internal
 	
 		<Flags()>
 		Private Enum AccountCollection
+        None = 0
 		End Enum
 	End Class
 End Namespace
+

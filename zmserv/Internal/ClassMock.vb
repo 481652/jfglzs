@@ -13,7 +13,7 @@ Namespace zmserv.Internal
 
 	<GeneratedCode("MyTemplate", "11.0.0.0")>
 	<HideModuleName()>
-	Friend NotInheritable Module ClassMock
+	Friend Module ClassMock
 	
 		' (get) Token: 0x06000004 RID: 4 RVA: 0x000021EE File Offset: 0x000003EE
 		<HelpKeyword("My.Computer")>
@@ -149,3 +149,4 @@ Namespace zmserv.Internal
 		End Class
 	End Module
 End Namespace
+

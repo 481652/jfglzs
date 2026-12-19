@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.ComponentModel
 Imports System.Diagnostics
 Imports System.Drawing
@@ -7,11 +7,10 @@ Imports System.Windows.Forms
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
-Imports [set].Internal
+Imports setg.Internal
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class load
 		Inherits Form
 
@@ -163,15 +162,13 @@ Namespace WindowsApplication1
 				CandidateCollection.PrepareContext.Form1.Show()
 				Me.Label1.Text = "密码不正确，请重新输入！"
 				Me.TextBox1.Text = ""
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -183,8 +180,7 @@ Namespace WindowsApplication1
 				Dim num2 As Integer = num3 + 1
 					num3 = num4
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 		End Sub
 
@@ -201,14 +197,12 @@ Namespace WindowsApplication1
 				End If
 				MyBase.Hide()
 				CandidateCollection.PrepareContext.Form1.Show()
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	

@@ -7,6 +7,7 @@ Imports System.Runtime.CompilerServices
 Imports System.Runtime.InteropServices
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
@@ -14,7 +15,6 @@ Imports uninstall.Internal
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form2
 		Inherits Form
 
@@ -285,8 +285,7 @@ Namespace WindowsApplication1
 				ProjectData.EndApp()
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 		End Sub
 
@@ -299,8 +298,7 @@ Namespace WindowsApplication1
 				Dim num2 As Integer = num3 + 1
 					num3 = num4
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 		End Sub
 
@@ -338,15 +336,13 @@ Namespace WindowsApplication1
 
 				Dim num2 As Integer = 2
 				Interaction.Shell("shutdown /r /f /t 0", AppWinStyle.MinimizedFocus, False, -1)
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	

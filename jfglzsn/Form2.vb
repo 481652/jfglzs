@@ -6,6 +6,7 @@ Imports System.Runtime.CompilerServices
 Imports System.Runtime.InteropServices
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
@@ -13,7 +14,6 @@ Imports WindowsApplication1.Internal
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form2
 		Inherits Form
 
@@ -280,10 +280,8 @@ Namespace WindowsApplication1
 				Me.TextBox1.Text = ""
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -305,14 +303,12 @@ Namespace WindowsApplication1
 				If Me.m_InitializerStatus < 5 Then
 				End If
 				Form2.Beep(2000L, 500L)
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -322,10 +318,8 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 				Dim num2 As Integer = num3 + 1
 				num3 = num4
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -377,14 +371,12 @@ Namespace WindowsApplication1
 				lpRect.Bottom = Screen.PrimaryScreen.Bounds.Height
 				Form2.ClipCursor(lpRect)
 				ProjectData.EndApp()
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num7 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num7 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -399,14 +391,12 @@ Namespace WindowsApplication1
 				ProjectData.ClearProjectError()
 				Dim num2 As Integer = 2
 				Me.Timer_frm2.Enabled = True
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -421,11 +411,9 @@ Namespace WindowsApplication1
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -497,3 +485,4 @@ Namespace WindowsApplication1
 		End Structure
 	End Class
 End Namespace
+

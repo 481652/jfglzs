@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.CodeDom.Compiler
 Imports System.ComponentModel
 Imports System.Diagnostics
@@ -8,13 +8,13 @@ Imports System.Runtime.CompilerServices
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 
-Namespace [set].Internal
+Namespace setg.Internal
 
 	<HideModuleName()>
 	<CompilerGenerated()>
 	<DebuggerNonUserCode()>
 	<GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")>
-	Friend NotInheritable Module ParamsCollection
+	Friend Module ParamsCollection
 	
 		' (get) Token: 0x06000021 RID: 33 RVA: 0x000023AF File Offset: 0x000005AF
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
@@ -43,3 +43,4 @@ Namespace [set].Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
+

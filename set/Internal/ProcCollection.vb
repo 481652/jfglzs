@@ -1,7 +1,7 @@
-﻿Imports System
+Imports System
 Imports System.Windows.Forms
 
-Namespace [set].Internal
+Namespace setg.Internal
 
 	Friend Class ProcCollection
 	

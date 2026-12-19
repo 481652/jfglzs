@@ -14,7 +14,7 @@ Namespace about.Internal
 	<GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "16.0.0.0")>
 	<HideModuleName()>
 	<CompilerGenerated()>
-	Friend NotInheritable Module ExpressionWrapper
+	Friend Module ExpressionWrapper
 	
 		' (get) Token: 0x0600001F RID: 31 RVA: 0x00002371 File Offset: 0x00000571
 		<EditorBrowsable(EditorBrowsableState.Advanced)>
@@ -43,3 +43,4 @@ Namespace about.Internal
 		Private resourceCulture As Object
 	End Module
 End Namespace
+

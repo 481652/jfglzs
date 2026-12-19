@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.CodeDom.Compiler
 Imports System.Collections
 Imports System.ComponentModel
@@ -16,7 +16,7 @@ Namespace przs.Internal
 
 	<GeneratedCode("MyTemplate", "11.0.0.0")>
 	<HideModuleName()>
-	Friend NotInheritable Module Value
+	Friend Module Value
 	
 		' (get) Token: 0x06000006 RID: 6 RVA: 0x0000223E File Offset: 0x0000043E
 		<HelpKeyword("My.Computer")>
@@ -83,185 +83,70 @@ Namespace przs.Internal
 		Private code As Value.Mock(Of Value.Connection) = New Value.Mock(Of Value.Connection)()
 
 	
-		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "My.MyProject.Forms")>
-		<EditorBrowsable(EditorBrowsableState.Never)>
+		<MyGroupCollection("System.Windows.Forms.Form", "Create__Instance__", "Dispose__Instance__", "przs.Internal.ProxyForms")>
 		Friend NotInheritable Class Parser
-		
-			<DebuggerHidden()>
-			Private Shared Function RestartAttribute(Of T As{Form, New})(Instance As T) As T
-				Dim result As T
-				If Instance IsNot Nothing AndAlso Not Instance.IsDisposed Then
-					result = Instance
-				Else
-					If Value.Parser._Setter IsNot Nothing Then
-						If Value.Parser._Setter.ContainsKey(GetType(T)) Then
-							Throw New InvalidOperationException(Utils.GetResourceString("WinForms_RecursiveFormCreate", New String(-1) {}))
-						End If
-					Else
-						Value.Parser._Setter = New Hashtable()
+
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Shared Function Create__Instance__(Of T As Class)(ByRef instance As T) As T
+				If instance Is Nothing Then
+					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
+						instance = CType(Global.System.Activator.CreateInstance(GetType(T)), T)
 					End If
-					Value.Parser._Setter.Add(GetType(T), Nothing)
-					Try
-						result = Activator.CreateInstance(Of T)()
-					Catch ex As TargetInvocationException When ex.InnerException IsNot Nothing
-						Throw New InvalidOperationException(Utils.GetResourceString("WinForms_SeeInnerException", New String() { ex.InnerException.Message }), ex.InnerException)
-					Finally
-						Value.Parser._Setter.Remove(GetType(T))
-					End Try
 				End If
-				Return result
+				Return instance
 			End Function
 
-		
-			<DebuggerHidden()>
-			Private Sub TestAttribute(Of T As Form)(ByRef gparam_0 As T)
-				gparam_0.Dispose()
-				gparam_0 = Nothing
-			End Sub
-
-		
 			<EditorBrowsable(EditorBrowsableState.Never)>
-			<DebuggerHidden()>
-			Public Sub New()
-			End Sub
-
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Overrides Function Equals(obj As Object) As Boolean
-				Return MyBase.Equals(RuntimeHelpers.GetObjectValue(obj))
-			End Function
-
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Overrides Function GetHashCode() As Integer
-				Return MyBase.GetHashCode()
-			End Function
-
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Friend Function DisableAttribute() As Type
-				Return GetType(Value.Parser)
-			End Function
-
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public Overrides Function ToString() As String
-				Return MyBase.ToString()
-			End Function
-
-		
-			' (get) Token: 0x06000012 RID: 18 RVA: 0x000022C2 File Offset: 0x000004C2
-			' (set) Token: 0x06000017 RID: 23 RVA: 0x0000233F File Offset: 0x0000053F
-			Public Property bianhao As bianhao
-				Get
-					Me._Customer = Value.Parser.RestartAttribute(Of bianhao)(Me._Customer)
-					Return Me._Customer
-				End Get
-				Set(value As bianhao)
-					If value IsNot Me._Customer Then
-						If value IsNot Nothing Then
-							Throw New ArgumentException("Property can only be set to Nothing")
-						End If
-						Me.TestAttribute(Of bianhao)(Me._Customer)
+			Public Shared Sub Dispose__Instance__(Of T As Class)(ByRef instance As T)
+				If instance IsNot Nothing Then
+					If GetType(T).IsSubclassOf(GetType(Global.System.ComponentModel.Component)) OrElse GetType(T).Equals(GetType(Global.System.ComponentModel.Component)) Then
+						CType(instance, Global.System.IDisposable).Dispose()
 					End If
-				End Set
-			End Property
+				End If
+				instance = Nothing
+			End Sub
 
-		
-			' (get) Token: 0x06000013 RID: 19 RVA: 0x000022DB File Offset: 0x000004DB
-			' (set) Token: 0x06000018 RID: 24 RVA: 0x00002364 File Offset: 0x00000564
-			Public Property Form1 As Form1
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Shared Property Form1Ref As Form1
 				Get
-					Me._Getter = Value.Parser.RestartAttribute(Of Form1)(Me._Getter)
-					Return Me._Getter
+					Return Create__Instance__(m_Form1Ref)
 				End Get
 				Set(value As Form1)
-					If value IsNot Me._Getter Then
-						If value IsNot Nothing Then
-							Throw New ArgumentException("Property can only be set to Nothing")
-						End If
-						Me.TestAttribute(Of Form1)(Me._Getter)
-					End If
+					m_Form1Ref = value
 				End Set
 			End Property
 
-		
-			' (get) Token: 0x06000014 RID: 20 RVA: 0x000022F4 File Offset: 0x000004F4
-			' (set) Token: 0x06000019 RID: 25 RVA: 0x00002389 File Offset: 0x00000589
-			Public Property Form2 As Form2
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Shared Property Form2Ref As Form2
 				Get
-					Me.server = Value.Parser.RestartAttribute(Of Form2)(Me.server)
-					Return Me.server
+					Return Create__Instance__(m_Form2Ref)
 				End Get
 				Set(value As Form2)
-					If value IsNot Me.server Then
-						If value IsNot Nothing Then
-							Throw New ArgumentException("Property can only be set to Nothing")
-						End If
-						Me.TestAttribute(Of Form2)(Me.server)
-					End If
+					m_Form2Ref = value
 				End Set
 			End Property
 
-		
-			' (get) Token: 0x06000015 RID: 21 RVA: 0x0000230D File Offset: 0x0000050D
-			' (set) Token: 0x0600001A RID: 26 RVA: 0x000023AE File Offset: 0x000005AE
-			Public Property Form3 As Form3
+			<EditorBrowsable(EditorBrowsableState.Never)>
+			Public Shared Property Form3Ref As Form3
 				Get
-					Me._Annotation = Value.Parser.RestartAttribute(Of Form3)(Me._Annotation)
-					Return Me._Annotation
+					Return Create__Instance__(m_Form3Ref)
 				End Get
 				Set(value As Form3)
-					If value IsNot Me._Annotation Then
-						If value IsNot Nothing Then
-							Throw New ArgumentException("Property can only be set to Nothing")
-						End If
-						Me.TestAttribute(Of Form3)(Me._Annotation)
-					End If
+					m_Form3Ref = value
 				End Set
 			End Property
 
-		
-			' (get) Token: 0x06000016 RID: 22 RVA: 0x00002326 File Offset: 0x00000526
-			' (set) Token: 0x0600001B RID: 27 RVA: 0x000023D3 File Offset: 0x000005D3
-			Public Property Form4 As Form4
-				Get
-					Me._Listener = Value.Parser.RestartAttribute(Of Form4)(Me._Listener)
-					Return Me._Listener
-				End Get
-				Set(value As Form4)
-					If value IsNot Me._Listener Then
-						If value IsNot Nothing Then
-							Throw New ArgumentException("Property can only be set to Nothing")
-						End If
-						Me.TestAttribute(Of Form4)(Me._Listener)
-					End If
-				End Set
-			End Property
-
-		
+			<CompilerGenerated()>
 			<ThreadStatic()>
-			Private Shared _Setter As Hashtable
+			Private Shared m_Form1Ref As Form1
 
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public _Customer As bianhao
+			<CompilerGenerated()>
+			<ThreadStatic()>
+			Private Shared m_Form2Ref As Form2
 
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public _Getter As Form1
-
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public server As Form2
-
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public _Annotation As Form3
-
-		
-			<EditorBrowsable(EditorBrowsableState.Never)>
-			Public _Listener As Form4
+			<CompilerGenerated()>
+			<ThreadStatic()>
+			Private Shared m_Form3Ref As Form3
 		End Class
 
 	
@@ -347,3 +232,6 @@ Namespace przs.Internal
 		End Class
 	End Module
 End Namespace
+
+
+

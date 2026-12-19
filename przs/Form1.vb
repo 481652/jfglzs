@@ -6,13 +6,13 @@ Imports System.IO
 Imports System.Runtime.CompilerServices
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
 Imports przs.Internal
 
 ' Token: 0x0200000C RID: 12
-<DesignerGenerated()>
 Public Partial Class Form1
 	Inherits Form
 
@@ -46,8 +46,7 @@ Public Partial Class Form1
 			End If
 			Value.SetupAttribute.bianhao.Show()
 			Me.Timer_main.Enabled = False
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 
 		If num3 <> 0 Then
@@ -55,12 +54,11 @@ Public Partial Class Form1
 		End If
 		Return
 
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub CalculateAttribute(sender As Object, e As EventArgs)
-		If Not Value.SetupAttribute.Form2.Visible Then
-			Value.SetupAttribute.Form2.Show()
+		If Not Value.SetupAttribute.Form2Ref.Visible Then
+			Value.SetupAttribute.Form2Ref.Show()
 		End If
 	End Sub
 
@@ -84,18 +82,16 @@ Public Partial Class Form1
 			NewLateBinding.LateCall(Nothing, GetType(Process), "Start", New Object() { Operators.ConcatenateObject(przs.Internal.Message._Role, "\jfglzsn.exe") }, Nothing, Nothing, Nothing, True)
 			If Me.m_Database < 40L Then
 			End If
-			Value.SetupAttribute.Form2.shuoming.Text = "进程j被多次终止或文件会被杀毒软件（如win10自带的defender）清除！"
-			Value.SetupAttribute.Form2.Show()
+			Value.SetupAttribute.Form2Ref.shuoming.Text = "进程j被多次终止或文件会被杀毒软件（如win10自带的defender）清除！"
+			Value.SetupAttribute.Form2Ref.Show()
 			Me.Timer2.Enabled = True
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 
 		If num3 <> 0 Then
 			ProjectData.ClearProjectError()
 		End If
 		Return
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub CallAttribute(sender As Object, e As EventArgs)
@@ -114,26 +110,24 @@ Public Partial Class Form1
 			If Not File.Exists(Me.m_Resolver + "2") Then
 			End If
 			File.Copy(Me.m_Resolver + "2", Me.m_Resolver, True)
-			Value.SetupAttribute.Form3.shuoming.Text = "hosts文件被删除！现在恢复。"
-			Value.SetupAttribute.Form3.Show()
+			Value.SetupAttribute.Form3Ref.shuoming.Text = "hosts文件被删除！现在恢复。"
+			Value.SetupAttribute.Form3Ref.Show()
 			If Me.m_Order <= 5L Then
 			End If
-			Value.SetupAttribute.Form3.Close()
-			Value.SetupAttribute.Form2.shuoming.Text = "hosts文件多次被删除或备份文件不存在！"
-			Value.SetupAttribute.Form2.Show()
+			Value.SetupAttribute.Form3Ref.Close()
+			Value.SetupAttribute.Form2Ref.shuoming.Text = "hosts文件多次被删除或备份文件不存在！"
+			Value.SetupAttribute.Form2Ref.Show()
 			Me.Timer2.Enabled = True
 			If Not Me.m_Base Then
 			End If
-			Value.SetupAttribute.Form3.Close()
+			Value.SetupAttribute.Form3Ref.Close()
 			Me.m_Base = False
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 		If num3 <> 0 Then
 			ProjectData.ClearProjectError()
 		End If
 		Return
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub PushAttribute(sender As Object, e As EventArgs)
@@ -187,22 +181,21 @@ Public Partial Class Form1
 			Next
 			Process.Start("explorer")
 			Me._Callback = True
-			Value.SetupAttribute.Form3.shuoming.Text = "你违规修改了注册表的禁止下载项！"
-			Value.SetupAttribute.Form3.shuoming2.Text = "现在助手强制恢复！"
-			Value.SetupAttribute.Form3.Show()
-			Value.SetupAttribute.Form3.Close()
-			Value.SetupAttribute.Form2.shuoming.Text = "你多次修改了注册表的禁止下载项！"
-			Value.SetupAttribute.Form2.shuoming2.Text = "请重新启动电脑！"
-			Value.SetupAttribute.Form2.Show()
+			Value.SetupAttribute.Form3Ref.shuoming.Text = "你违规修改了注册表的禁止下载项！"
+			Value.SetupAttribute.Form3Ref.shuoming2.Text = "现在助手强制恢复！"
+			Value.SetupAttribute.Form3Ref.Show()
+			Value.SetupAttribute.Form3Ref.Close()
+			Value.SetupAttribute.Form2Ref.shuoming.Text = "你多次修改了注册表的禁止下载项！"
+			Value.SetupAttribute.Form2Ref.shuoming2.Text = "请重新启动电脑！"
+			Value.SetupAttribute.Form2Ref.Show()
 			Me.Timer2.Enabled = True
 			If Not Me._Callback Then
 			End If
-			Value.SetupAttribute.Form3.Close()
+			Value.SetupAttribute.Form3Ref.Close()
 			Me._Callback = False
 			Dim num3 As Integer = num4 + 1
 			num4 = num2
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 	End Sub
 
@@ -220,11 +213,11 @@ Public Partial Class Form1
 			Me.mapping = Conversions.ToInteger(przs.Internal.Message.PrepareAttribute(Registry.CurrentUser, "Software\jfglzs", "gaowei", 2))
 			Me._Error = Conversions.ToString(przs.Internal.Message.PrepareAttribute(Registry.CurrentUser, "Software\jfglzs", "xiazai", "off"))
 			If Operators.CompareString(Me._Error, "off", False) = 0 Then
-				fileSystemWatcher.Renamed += AddressOf Me.ViewAttribute
+				AddHandler fileSystemWatcher.Renamed, AddressOf Me.ViewAttribute
 			End If
 			If Me.mapping <> 1 Then
-				fileSystemWatcher.Created += AddressOf Me.IncludeAttribute
-				fileSystemWatcher.Changed += AddressOf Me.IncludeAttribute
+				AddHandler fileSystemWatcher.Created, AddressOf Me.IncludeAttribute
+				AddHandler fileSystemWatcher.Changed, AddressOf Me.IncludeAttribute
 			End If
 			fileSystemWatcher.EnableRaisingEvents = True
 		End If
@@ -254,22 +247,20 @@ Public Partial Class Form1
 				process2.Kill()
 			Next
 			Me.m_Task = True
-			Value.SetupAttribute.Form3.shuoming.Text = "你违规修改了注册表的禁止游戏项！"
-			Value.SetupAttribute.Form3.shuoming2.Text = "现在助手强制恢复！"
-			Value.SetupAttribute.Form3.Show()
+			Value.SetupAttribute.Form3Ref.shuoming.Text = "你违规修改了注册表的禁止游戏项！"
+			Value.SetupAttribute.Form3Ref.shuoming2.Text = "现在助手强制恢复！"
+			Value.SetupAttribute.Form3Ref.Show()
 			If Not Me.m_Task Then
 			End If
-			Value.SetupAttribute.Form3.Close()
+			Value.SetupAttribute.Form3Ref.Close()
 			Me.m_Task = False
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num5 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 		If num5 <> 0 Then
 			ProjectData.ClearProjectError()
 		End If
 		Return
 
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub ViewAttribute(sender As Object, e As RenamedEventArgs)
@@ -294,19 +285,17 @@ Public Partial Class Form1
 				Thread.Sleep(200)
 				num3 += 1
 			Loop While num3 <= 3
-			Value.SetupAttribute.Form3.shuoming.Text = "本电脑禁止下载安装软件，再次操作会锁屏！"
-			Value.SetupAttribute.Form3.shuoming2.Text = "如果确有需要，请老师来退出小助手。"
-			Value.SetupAttribute.Form3.shuoming3.Text = "刚刚删除文件：" + e.FullPath
-			Value.SetupAttribute.Form3.Show()
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+			Value.SetupAttribute.Form3Ref.shuoming.Text = "本电脑禁止下载安装软件，再次操作会锁屏！"
+			Value.SetupAttribute.Form3Ref.shuoming2.Text = "如果确有需要，请老师来退出小助手。"
+			Value.SetupAttribute.Form3Ref.shuoming3.Text = "刚刚删除文件：" + e.FullPath
+			Value.SetupAttribute.Form3Ref.Show()
+		Catch ex As Exception
 		End Try
 		If num4 <> 0 Then
 			ProjectData.ClearProjectError()
 		End If
 		Return
 
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub IncludeAttribute(sender As Object, e As FileSystemEventArgs)
@@ -318,7 +307,7 @@ Public Partial Class Form1
 			ProjectData.ClearProjectError()
 
 			Dim num2 As Integer = 2
-			New FileInfo(e.FullPath)
+			Dim fileInfo As New FileInfo(e.FullPath)
 			If Not MyBase.InvokeRequired Then
 			End If
 			Dim method As Action(Of Object, FileSystemEventArgs) = AddressOf Me.IncludeAttribute
@@ -349,10 +338,10 @@ Public Partial Class Form1
 						End If
 					End While
 				End While
-				Value.SetupAttribute.Form3.shuoming.Text = "本电脑禁止创建新的exe文件，再次操作会锁屏！"
-				Value.SetupAttribute.Form3.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
-				Value.SetupAttribute.Form3.shuoming3.Text = "刚刚删除文件：" + e.FullPath
-				Value.SetupAttribute.Form3.Show()
+				Value.SetupAttribute.Form3Ref.shuoming.Text = "本电脑禁止创建新的exe文件，再次操作会锁屏！"
+				Value.SetupAttribute.Form3Ref.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
+				Value.SetupAttribute.Form3Ref.shuoming3.Text = "刚刚删除文件：" + e.FullPath
+				Value.SetupAttribute.Form3Ref.Show()
 			End If
 			If Not(Operators.CompareString(left, ".reg", False) = 0 Or Operators.CompareString(left, ".bat", False) = 0 Or Operators.CompareString(left, ".cmd", False) = 0 Or Operators.CompareString(left, ".vbs", False) = 0 Or Operators.CompareString(left, ".vbe", False) = 0 Or Operators.CompareString(left, ".scr", False) = 0 Or Operators.CompareString(left, ".dll", False) = 0 Or Operators.CompareString(left, ".ps1", False) = 0 Or Operators.CompareString(left, ".pif", False) = 0) Then
 			End If
@@ -364,10 +353,10 @@ Public Partial Class Form1
 				num4 += 1
 			Loop While num4 <= 3
 			Me._Publisher += 1
-			Value.SetupAttribute.Form3.shuoming.Text = "本电脑禁止创建新的reg、bat等高危文件，再次操作会锁屏！"
-			Value.SetupAttribute.Form3.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
-			Value.SetupAttribute.Form3.shuoming3.Text = "刚刚删除文件：" + e.FullPath
-			Value.SetupAttribute.Form3.Show()
+			Value.SetupAttribute.Form3Ref.shuoming.Text = "本电脑禁止创建新的reg、bat等高危文件，再次操作会锁屏！"
+			Value.SetupAttribute.Form3Ref.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
+			Value.SetupAttribute.Form3Ref.shuoming3.Text = "刚刚删除文件：" + e.FullPath
+			Value.SetupAttribute.Form3Ref.Show()
 			If Operators.CompareString(left, ".msi", False) <> 0 Then
 			End If
 			If Strings.InStr(Strings.LCase(e.FullPath), "config.msi", CompareMethod.Binary) <> 0 Then
@@ -379,10 +368,10 @@ Public Partial Class Form1
 				Thread.Sleep(200)
 				num5 += 1
 			Loop While num5 <= 3
-			Value.SetupAttribute.Form3.shuoming.Text = "本电脑禁止创建新的msi等高危文件！"
-			Value.SetupAttribute.Form3.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
-			Value.SetupAttribute.Form3.shuoming3.Text = "刚刚删除文件：" + e.FullPath
-			Value.SetupAttribute.Form3.Show()
+			Value.SetupAttribute.Form3Ref.shuoming.Text = "本电脑禁止创建新的msi等高危文件！"
+			Value.SetupAttribute.Form3Ref.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
+			Value.SetupAttribute.Form3Ref.shuoming3.Text = "刚刚删除文件：" + e.FullPath
+			Value.SetupAttribute.Form3Ref.Show()
 			Thread.Sleep(500)
 			Dim flag As Boolean = False
 			Using fileStream As FileStream = New FileStream(e.FullPath, FileMode.Open, FileAccess.Read, FileShare.Read)
@@ -410,15 +399,14 @@ Public Partial Class Form1
 					End If
 				End While
 			End While
-			Value.SetupAttribute.Form3.shuoming.Text = "本电脑禁止创建新的exe、dll变相文件，再次操作会锁屏！"
-			Value.SetupAttribute.Form3.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
-			Value.SetupAttribute.Form3.shuoming3.Text = "刚刚删除文件：" + e.FullPath
-			Value.SetupAttribute.Form3.Show()
+			Value.SetupAttribute.Form3Ref.shuoming.Text = "本电脑禁止创建新的exe、dll变相文件，再次操作会锁屏！"
+			Value.SetupAttribute.Form3Ref.shuoming2.Text = "老师请先退出小助手，重新安装软件。你也可重新设置：允许（不建议）"
+			Value.SetupAttribute.Form3Ref.shuoming3.Text = "刚刚删除文件：" + e.FullPath
+			Value.SetupAttribute.Form3Ref.Show()
 			Dim num7 As Integer = num8 + 1
 			num8 = num2
 
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num8 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 	End Sub
 
@@ -554,14 +542,12 @@ Public Partial Class Form1
 			If Not Directory.Exists("C:\Windows\Microsoft.NET\Framework\v4.0.30319") Then
 			End If
 			Me.GetAttribute("C:\Windows\Microsoft.NET\Framework\v4.0.30319")
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num11 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 		If num11 <> 0 Then
 			ProjectData.ClearProjectError()
 		End If
 		Return
-		Throw ProjectData.CreateProjectError(-2146828237)
 	End Sub
 
 	Private Sub CalcAttribute(sender As Object, e As EventArgs)
@@ -576,8 +562,7 @@ Public Partial Class Form1
 			NewLateBinding.LateCall(Nothing, GetType(Process), "Start", New Object() { Operators.ConcatenateObject(przs.Internal.Message._Role, "\about.exe") }, Nothing, Nothing, Nothing, True)
 			Dim num3 As Integer = num4 + 1
 			num4 = num2
-		Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-			Dim ex As Exception = CType(obj2, Exception)
+		Catch ex As Exception
 		End Try
 	End Sub
 
@@ -873,3 +858,5 @@ Public Partial Class Form1
 	<AccessedThroughProperty("Timer_youxi")>
 	Private container As Timer
 End Class
+
+

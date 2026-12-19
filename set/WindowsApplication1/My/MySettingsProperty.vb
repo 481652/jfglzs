@@ -5,12 +5,12 @@ Imports System.Runtime.CompilerServices
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 
-Namespace WindowsApplication1.My
+Namespace My
 
 	<HideModuleName()>
 	<DebuggerNonUserCode()>
 	<CompilerGenerated()>
-	Friend NotInheritable Module MySettingsProperty
+	Friend Module MySettingsProperty
 	
 		' (get) Token: 0x06000027 RID: 39 RVA: 0x0000242F File Offset: 0x0000062F
 		<HelpKeyword("My.Settings")>
@@ -21,3 +21,4 @@ Namespace WindowsApplication1.My
 		End Property
 	End Module
 End Namespace
+

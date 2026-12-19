@@ -52,10 +52,10 @@ Namespace zmserv.Internal
 									flag2 = True
 								End Try
 								If flag2 Then
-									Dim path As String = Path.Combine(Path.GetTempPath(), text3)
-									Dim text4 As String = Path.Combine(path, text2 + ".dll")
-									If Not File.Exists(text4) Then
-										Directory.CreateDirectory(Path.GetDirectoryName(text4))
+								Dim localPath As String = System.IO.Path.Combine(System.IO.Path.GetTempPath(), text3)
+								Dim text4 As String = System.IO.Path.Combine(localPath, text2 + ".dll")
+								If Not File.Exists(text4) Then
+									Directory.CreateDirectory(System.IO.Path.GetDirectoryName(text4))
 										Dim fileStream As FileStream = New FileStream(text4, FileMode.Create, FileAccess.Write)
 										fileStream.Write(array, 0, array.Length)
 										fileStream.Close()

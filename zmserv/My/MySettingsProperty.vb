@@ -4,11 +4,12 @@ Imports System.Runtime.CompilerServices
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
 
-Namespace zmserv.My
+Namespace My
 
 	<CompilerGenerated()>
 	<HideModuleName()>
 	<DebuggerNonUserCode()>
-	Friend NotInheritable Module MySettingsProperty
+	Friend Module MySettingsProperty
 	End Module
 End Namespace
+

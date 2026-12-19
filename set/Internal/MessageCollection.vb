@@ -1,4 +1,4 @@
-﻿Imports System
+Imports System
 Imports System.Runtime.CompilerServices
 Imports System.Runtime.InteropServices
 Imports System.Security.Cryptography
@@ -7,9 +7,9 @@ Imports System.Windows.Forms
 Imports Microsoft.VisualBasic.CompilerServices
 Imports Microsoft.Win32
 
-Namespace [set].Internal
+Namespace setg.Internal
 
-	Friend NotInheritable Module MessageCollection
+	Friend Module MessageCollection
 	
 		Private Declare Auto Function CryptAcquireContext Lib "advapi32.dll" (ByRef intptr_0 As IntPtr, string_0 As String, string_1 As String, int_0 As Integer, int_1 As Integer) As Boolean
 
@@ -69,8 +69,7 @@ Namespace [set].Internal
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			Return result
 		End Function
@@ -165,3 +164,4 @@ Namespace [set].Internal
 		Private Const testCollection As Integer = 2
 	End Module
 End Namespace
+

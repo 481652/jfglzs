@@ -5,6 +5,7 @@ Imports System.Drawing
 Imports System.Runtime.CompilerServices
 Imports System.Threading
 Imports System.Windows.Forms
+Imports Timer = System.Windows.Forms.Timer
 Imports about.Internal
 Imports Microsoft.VisualBasic
 Imports Microsoft.VisualBasic.CompilerServices
@@ -12,7 +13,6 @@ Imports Microsoft.Win32
 
 Namespace WindowsApplication1
 
-	<DesignerGenerated()>
 	Public Partial Class Form3
 		Inherits Form
 
@@ -149,15 +149,13 @@ Namespace WindowsApplication1
 				Process.Start("explorer.exe")
 				Me.Label1.Text = "密码不正确，请重新输入！"
 				Me.TextBox1.Text = ""
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num3 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			If num3 <> 0 Then
 				ProjectData.ClearProjectError()
 			End If
 			Return
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	
@@ -225,8 +223,7 @@ Namespace WindowsApplication1
 				MyBase.Close()
 				Interaction.MsgBox("退出程序不成功！请重新执行退出程序命令或重启电脑", MsgBoxStyle.OkOnly, Nothing)
 				Me.Button1.Enabled = True
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num7 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 
 			If num7 <> 0 Then
@@ -234,7 +231,6 @@ Namespace WindowsApplication1
 			End If
 			Return
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 		End Sub
 
 	

@@ -7,7 +7,6 @@ Imports System.Windows.Forms
 Imports Microsoft.VisualBasic.CompilerServices
 
 ' Token: 0x0200000F RID: 15
-<DesignerGenerated()>
 Public Partial Class Form3
 	Inherits Form
 

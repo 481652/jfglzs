@@ -12,7 +12,7 @@ Imports Microsoft.Win32
 
 Namespace uninstall.Internal
 
-	Friend NotInheritable Module DatabaseWrapper
+	Friend Module DatabaseWrapper
 	
 		Public Sub AssetConsumer()
 			Dim obj2 As Object
@@ -177,8 +177,7 @@ Namespace uninstall.Internal
 				Process.Start("explorer.exe")
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
-			Catch obj3 When endfilter(TypeOf obj2 Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj3, Exception)
+			Catch ex As Exception
 			End Try
 		End Sub
 
@@ -233,8 +232,7 @@ Namespace uninstall.Internal
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 			Return result
 		End Function
@@ -341,3 +339,4 @@ Namespace uninstall.Internal
 		Private Const _CandidateWrapper As Integer = 2
 	End Module
 End Namespace
+

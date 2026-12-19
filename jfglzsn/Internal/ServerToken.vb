@@ -1786,6 +1786,10 @@ Namespace WindowsApplication1.Internal
 	
 		<Flags()>
 		Private Enum InstanceNameTruncOptions
+        None = 0
 		End Enum
 	End Class
 End Namespace
+
+
+

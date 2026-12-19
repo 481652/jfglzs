@@ -1,7 +1,7 @@
-﻿Imports System
+Imports System
 Imports System.Runtime.InteropServices
 
-Namespace [set].Internal
+Namespace setg.Internal
 
 	<AttributeUsage(AttributeTargets.Assembly Or AttributeTargets.[Class] Or AttributeTargets.Struct Or AttributeTargets.[Enum] Or AttributeTargets.Method Or AttributeTargets.[Property] Or AttributeTargets.Field Or AttributeTargets.[Event] Or AttributeTargets.[Interface] Or AttributeTargets.Parameter Or AttributeTargets.[Delegate], AllowMultiple := True, Inherited := False)>
 	<ComVisible(True)>

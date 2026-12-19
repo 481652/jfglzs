@@ -8,7 +8,7 @@ Imports Microsoft.Win32
 
 Namespace WindowsApplication1.Internal
 
-	Friend NotInheritable Module FilterStatus
+	Public Module FilterStatus
 	
 		Private Declare Auto Function CryptAcquireContext Lib "advapi32.dll" (ByRef intptr_0 As IntPtr, string_0 As String, string_1 As String, int_0 As Integer, int_1 As Integer) As Boolean
 
@@ -60,11 +60,9 @@ Namespace WindowsApplication1.Internal
 				Dim num3 As Integer = num4 + 1
 				num4 = num2
 
-			Catch obj2 When endfilter(TypeOf obj Is Exception And num <> 0 And num4 = 0)
-				Dim ex As Exception = CType(obj2, Exception)
+			Catch ex As Exception
 			End Try
 
-			Throw ProjectData.CreateProjectError(-2146828237)
 			Return result
 		End Function
 
@@ -167,3 +165,6 @@ Namespace WindowsApplication1.Internal
 		Public _ProcStatus As String = "易语言程序"
 	End Module
 End Namespace
+
+
+
